@@ -5,8 +5,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 import re, sys
 
-BG = (4, 8, 20, 255)           # #040814
-BG_HEX = "#040814"
+BG = (9, 9, 11, 255)           # #09090b
+BG_HEX = "#09090b"
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "android" / "app" / "src" / "main" / "res"
 icons_dir = ROOT / "www" / "icons"

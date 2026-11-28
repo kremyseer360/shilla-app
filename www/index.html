@@ -2,10 +2,40 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="shilla-ota-marker" content="SHILLA_PLUS_VALID_V16">
+    <script>
+    (function(){
+        try {
+            var isLocalApp = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || !!window.Capacitor);
+            if (!isLocalApp) return;
+            if (sessionStorage.getItem('SHILLA_OTA_SWAP') === '1') {
+                sessionStorage.removeItem('SHILLA_OTA_SWAP');
+                return;
+            }
+            if (localStorage.getItem('SHILLA_OTA_CRASH') === '1') {
+                localStorage.removeItem('SHILLA_OTA_HTML');
+                localStorage.removeItem('SHILLA_OTA_HASH');
+                localStorage.removeItem('SHILLA_OTA_CRASH');
+                return;
+            }
+            var cached = localStorage.getItem('SHILLA_OTA_HTML');
+            if (cached && cached.length > 50000 && cached.indexOf('SHILLA_PLUS_VALID_V16') !== -1) {
+                sessionStorage.setItem('SHILLA_OTA_SWAP', '1');
+                localStorage.setItem('SHILLA_OTA_CRASH', '1');
+                document.open();
+                document.write(cached);
+                document.close();
+                throw new Error('SHILLA_OTA_HANDOFF');
+            }
+        } catch (e) {
+            if (e && e.message === 'SHILLA_OTA_HANDOFF') throw e;
+        }
+    })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>شِلّة بلس | SHILLA PLUS</title>
 
-    <meta name="theme-color" content="#040d14">
+    <meta id="metaThemeColor" name="theme-color" content="#09090b">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -20,65 +50,117 @@
            BY : karemyseer 2026 | TECH ZONE STORE
            ================================================================= */
         :root {
-            --bg-deep: #040814;
-            --bg-surface: #0a1124;
-            --bg-card: rgba(14, 23, 45, 0.88);
-            --bg-panel: rgba(21, 34, 64, 0.78);
-            --bg-elevated: #1c2e54;
+            /* Royal Obsidian & Champagne Gold (Dark Default — No Navy!) */
+            --bg-deep: #09090b;
+            --bg-surface: #121317;
+            --bg-card: rgba(20, 21, 26, 0.88);
+            --bg-panel: rgba(28, 30, 38, 0.78);
+            --bg-elevated: #242630;
             --emerald: #10b981;
             --emerald-bright: #34d399;
-            --emerald-glow: rgba(16, 185, 129, 0.32);
-            --gold: #f59e0b;
-            --gold-bright: #fbbf24;
-            --gold-soft: #fde68a;
-            --gold-glow: rgba(251, 191, 36, 0.30);
-            --crimson: #f43f5e;
+            --emerald-glow: rgba(16, 185, 129, 0.28);
+            --gold: #c8962e;
+            --gold-bright: #ebc058;
+            --gold-soft: #f7dfa0;
+            --gold-glow: rgba(235, 192, 88, 0.26);
+            --crimson: #e11d48;
             --crimson-soft: #fda4af;
-            --cyan: #38bdf8;
-            --purple-glow: rgba(139, 92, 246, 0.22);
-            --text-main: #ffffff;
-            --text-secondary: #e2e8f0;
-            --text-muted: #94a3b8;
-            --border-subtle: rgba(148, 163, 184, 0.22);
-            --border-gold: rgba(251, 191, 36, 0.40);
-            --radius-xl: 24px;
-            --radius-lg: 18px;
-            --radius-md: 14px;
+            --cyan: #2dd4bf;
+            --purple-glow: rgba(235, 192, 88, 0.14);
+            --text-main: #fafafa;
+            --text-secondary: #d4d4d8;
+            --text-muted: #a1a1aa;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-gold: rgba(235, 192, 88, 0.34);
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 13px;
             --radius-sm: 10px;
         }
 
-        * {
+        /* =================================================================
+           الوضع النهاري الفخم (Day Lounge — Warm Pearl & Espresso)
+           ================================================================= */
+        body.light-mode, html.light-mode {
+            --bg-deep: #f4f1ea;
+            --bg-surface: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.94);
+            --bg-panel: #f7f4ee;
+            --bg-elevated: #ebe6dc;
+            --emerald: #059669;
+            --emerald-bright: #047857;
+            --emerald-glow: rgba(5, 150, 105, 0.18);
+            --gold: #b88218;
+            --gold-bright: #a16f0c;
+            --gold-soft: #78500a;
+            --gold-glow: rgba(184, 130, 24, 0.22);
+            --crimson: #be123c;
+            --crimson-soft: #e11d48;
+            --cyan: #0f766e;
+            --text-main: #18181b;
+            --text-secondary: #3f3f46;
+            --text-muted: #71717a;
+            --border-subtle: rgba(24, 24, 27, 0.10);
+            --border-gold: rgba(184, 130, 24, 0.38);
+        }
+
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Arabic', 'Segoe UI', Roboto, 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
+            -webkit-user-select: none;
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
+            touch-action: manipulation;
         }
 
         input, textarea, select {
             -webkit-user-select: text;
             user-select: text;
+            touch-action: manipulation;
         }
 
         html {
             background: var(--bg-deep);
             font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            overscroll-behavior-y: none;
+            touch-action: manipulation;
         }
 
         body {
             background: var(--bg-deep);
             color: var(--text-main);
             min-height: 100vh;
+            min-height: 100dvh;
             padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(100px + env(safe-area-inset-bottom, 0px)) 12px;
             max-width: 720px;
             margin: 0 auto;
             overflow-x: hidden;
             position: relative;
-            line-height: 1.45;
+            line-height: 1.48;
+            overscroll-behavior-y: none;
+            -webkit-overflow-scrolling: touch;
         }
+
+        /* منع تكبير الشاشة التلقائي على آيفون سفاري عند الضغط على حقول الإدخال */
+        @supports (-webkit-touch-callout: none) {
+            input[type="text"],
+            input[type="number"],
+            input[type="password"],
+            textarea,
+            select {
+                font-size: 16px !important;
+            }
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
 
         /* =================================================================
            1. الخلفية المتحركة الفخمة (Royal Aurora + 3D Floating Suits)
@@ -90,10 +172,23 @@
             z-index: 0;
             overflow: hidden;
             background:
-                radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.22) 0%, transparent 45%),
-                radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.16) 0%, transparent 42%),
-                radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.14) 0%, transparent 50%),
-                linear-gradient(165deg, #040814 0%, #091229 52%, #050914 100%);
+                radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.13) 0%, transparent 45%),
+                radial-gradient(circle at 86% 18%, rgba(235, 192, 88, 0.14) 0%, transparent 44%),
+                radial-gradient(circle at 50% 88%, rgba(225, 29, 72, 0.08) 0%, transparent 50%),
+                linear-gradient(165deg, #09090b 0%, #121318 52%, #08080a 100%);
+            transition: background 0.35s ease;
+        }
+        body.light-mode .bg-suits {
+            background:
+                radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 86% 18%, rgba(217, 155, 38, 0.11) 0%, transparent 45%),
+                linear-gradient(165deg, #f6f3ec 0%, #ece7dd 55%, #f4f1ea 100%);
+        }
+        body.light-mode .aurora-orb { opacity: 0.28; }
+        body.light-mode .bg-grid-overlay {
+            background-image:
+                linear-gradient(rgba(24, 24, 27, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(24, 24, 27, 0.03) 1px, transparent 1px);
         }
 
         .aurora-orb {
@@ -194,21 +289,23 @@
         .card {
             position: relative;
             z-index: 1;
-            background: linear-gradient(155deg, rgba(19, 31, 60, 0.90) 0%, rgba(10, 17, 36, 0.94) 100%);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(148, 163, 184, 0.22);
+            background: linear-gradient(160deg, rgba(24, 25, 31, 0.90) 0%, rgba(14, 15, 19, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-xl);
-            padding: 16px;
+            padding: 15px;
             margin-bottom: 12px;
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .panel {
-            background: rgba(21, 35, 66, 0.76);
-            border: 1px solid rgba(148, 163, 184, 0.20);
+            background: rgba(30, 32, 40, 0.72);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 12px;
+            padding: 11px;
+            transition: background 0.25s ease, border-color 0.25s ease;
         }
 
         .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -222,50 +319,50 @@
         .text-center { text-align: center; }
 
         .btn-gold {
-            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 45%, #d97706 100%);
-            color: #060d1a !important;
-            font-weight: 950;
-            font-size: 14.5px;
-            border-radius: var(--radius-md);
-            padding: 11px 16px;
-            box-shadow: 0 6px 18px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-        }
-
-        .btn-emerald {
-            background: linear-gradient(135deg, #6ee7b7 0%, #10b981 50%, #047857 100%);
-            color: #03150e !important;
-            font-weight: 950;
+            background: linear-gradient(135deg, #fde68a 0%, #f5c451 48%, #d99b26 100%);
+            color: #090e1a !important;
+            font-weight: 900;
             font-size: 14px;
             border-radius: var(--radius-md);
             padding: 11px 16px;
-            box-shadow: 0 6px 18px var(--emerald-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            box-shadow: 0 6px 20px var(--gold-glow), inset 0 1px 0 rgba(255, 255, 255, 0.50);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #6ee7b7 0%, #10b981 55%, #059669 100%);
+            color: #04150f !important;
+            font-weight: 900;
+            font-size: 14px;
+            border-radius: var(--radius-md);
+            padding: 11px 16px;
+            box-shadow: 0 6px 18px var(--emerald-glow), inset 0 1px 0 rgba(255, 255, 255, 0.38);
         }
 
         .btn-crimson {
-            background: linear-gradient(135deg, #fda4af 0%, #f43f5e 50%, #be123c 100%);
+            background: linear-gradient(135deg, #fb7185 0%, #e11d48 100%);
             color: #ffffff !important;
             font-weight: 900;
             font-size: 13.5px;
             border-radius: var(--radius-md);
             padding: 10px 14px;
-            box-shadow: 0 5px 15px rgba(244, 63, 94, 0.28);
+            box-shadow: 0 5px 16px rgba(225, 29, 72, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
         .btn-dark {
-            background: rgba(28, 46, 84, 0.85);
+            background: rgba(36, 38, 48, 0.82);
             color: var(--text-main);
-            border: 1px solid rgba(148, 163, 184, 0.28);
+            border: 1px solid var(--border-subtle);
             border-radius: var(--radius-md);
             padding: 10px 12px;
-            font-weight: 850;
+            font-weight: 800;
             font-size: 13.5px;
         }
         .btn-dark.active {
-            background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
-            color: #060d1a !important;
-            border-color: #fef08a;
+            background: linear-gradient(135deg, #fde68a 0%, #f5c451 55%, #d99b26 100%);
+            color: #090e1a !important;
+            border-color: rgba(254, 240, 138, 0.85);
             font-weight: 950;
-            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.32);
+            box-shadow: 0 5px 16px var(--gold-glow);
         }
 
         .badge {
@@ -306,9 +403,9 @@
             padding: 13px 15px !important;
             border-radius: 22px;
             margin-bottom: 12px;
-            background: linear-gradient(145deg, rgba(22, 36, 70, 0.94) 0%, rgba(11, 19, 39, 0.96) 100%);
-            border: 1.5px solid rgba(251, 191, 36, 0.35);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, rgba(24, 25, 31, 0.95) 0%, rgba(13, 14, 18, 0.97) 100%);
+            border: 1px solid var(--border-gold);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
         }
         .logo-badge-wrap {
             position: relative;
@@ -334,9 +431,9 @@
             font-size: 13px !important;
             font-weight: 900 !important;
             padding: 6px 8px !important;
-            background: rgba(26, 43, 78, 0.92);
-            border: 1px solid rgba(251, 191, 36, 0.24);
-            color: #ffffff;
+            background: rgba(34, 36, 45, 0.88);
+            border: 1px solid rgba(235, 192, 88, 0.22);
+            color: var(--text-main);
             border-radius: 12px;
         }
 
@@ -355,12 +452,12 @@
             grid-template-columns: repeat(5, 1fr);
             gap: 5px;
             padding: 6px;
-            background: rgba(8, 14, 30, 0.96);
-            border: 1.5px solid rgba(251, 191, 36, 0.34);
-            border-radius: 20px;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
+            background: rgba(14, 15, 19, 0.90);
+            border: 1px solid var(--border-gold);
+            border-radius: 22px;
+            backdrop-filter: blur(24px) saturate(160%);
+            -webkit-backdrop-filter: blur(24px) saturate(160%);
+            box-shadow: 0 14px 38px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
         }
         .primary-nav button {
             display: flex;
@@ -391,29 +488,29 @@
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 6px;
-            background: rgba(12, 21, 43, 0.94);
+            background: rgba(16, 17, 22, 0.94);
             padding: 7px;
             border-radius: 18px;
-            border: 1px solid rgba(251, 191, 36, 0.30);
+            border: 1px solid var(--border-gold);
             margin-bottom: 12px;
             position: relative;
             z-index: 5;
         }
         .tab-btn {
-            min-height: 52px;
-            background: rgba(24, 38, 70, 0.8);
+            min-height: 54px;
+            background: rgba(30, 32, 40, 0.82);
             color: var(--text-secondary);
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 900;
             padding: 6px 4px;
             border-radius: 13px;
-            line-height: 1.25;
+            line-height: 1.2;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px;
-            border: 1px solid rgba(148, 163, 184, 0.16);
+            gap: 4px;
+            border: 1px solid var(--border-subtle);
         }
         .tab-btn::first-line { font-size: 17px; }
         .tab-btn.active {
@@ -434,11 +531,11 @@
             padding: 22px 18px;
             border-radius: 24px;
             background:
-                radial-gradient(circle at 0% 0%, rgba(251, 191, 36, 0.24) 0%, transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.18) 0%, transparent 50%),
-                linear-gradient(135deg, #192d58 0%, #0d1832 100%);
-            border: 1.5px solid rgba(251, 191, 36, 0.45);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+                radial-gradient(circle at 0% 0%, rgba(235, 192, 88, 0.20) 0%, transparent 52%),
+                radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.16) 0%, transparent 52%),
+                linear-gradient(135deg, #1a1c24 0%, #101116 100%);
+            border: 1.5px solid var(--border-gold);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
         }
         .home-kicker {
             display: inline-flex;
@@ -518,20 +615,31 @@
         }
         .home-game-card {
             position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             text-align: right;
-            min-height: 148px;
+            min-height: 150px;
             padding: 16px;
             border-radius: 22px;
             background:
-                radial-gradient(circle at 10% 15%, var(--game-tint) 0%, transparent 60%),
-                linear-gradient(155deg, rgba(24, 40, 76, 0.95) 0%, rgba(11, 19, 38, 0.98) 100%);
-            border: 1.5px solid var(--game-border, rgba(251, 191, 36, 0.32));
-            color: #ffffff;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
+                radial-gradient(circle at 12% 14%, var(--game-tint) 0%, transparent 62%),
+                linear-gradient(155deg, rgba(26, 27, 34, 0.96) 0%, rgba(14, 15, 20, 0.98) 100%);
+            border: 1.5px solid var(--game-border, var(--border-gold));
+            color: var(--text-main);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.40);
         }
+        .home-game-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.55s ease;
+        }
+        .home-game-card:hover::after, .home-game-card:active::after { left: 140%; }
         .home-game-card .game-symbol {
             display: grid;
             place-items: center;
@@ -617,13 +725,13 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            min-height: 86px;
+            gap: 5px;
+            min-height: 88px;
             padding: 10px 6px;
-            background: linear-gradient(150deg, rgba(23, 38, 72, 0.92), rgba(12, 21, 42, 0.95));
-            border: 1px solid rgba(148, 163, 184, 0.26);
+            background: linear-gradient(150deg, rgba(28, 30, 38, 0.92), rgba(16, 17, 22, 0.96));
+            border: 1px solid var(--border-subtle);
             border-radius: 18px;
-            color: #ffffff;
+            color: var(--text-main);
         }
         .home-tools-grid button span { font-size: 23px; }
         .home-tools-grid button strong { font-size: 13.5px; font-weight: 950; }
@@ -646,8 +754,8 @@
            6. لوحة النتائج، الممالك، والعقود
            ================================================================= */
         .score-box {
-            background: linear-gradient(180deg, rgba(24, 41, 78, 0.95) 0%, rgba(11, 20, 40, 0.98) 100%);
-            border: 1.5px solid rgba(148, 163, 184, 0.26);
+            background: linear-gradient(180deg, rgba(28, 30, 38, 0.95) 0%, rgba(16, 17, 22, 0.98) 100%);
+            border: 1.5px solid var(--border-subtle);
             border-radius: var(--radius-lg);
             padding: 12px 6px;
             text-align: center;
@@ -656,7 +764,7 @@
         }
         .score-box.king-active {
             border: 2px solid var(--gold-bright);
-            background: linear-gradient(180deg, rgba(251, 191, 36, 0.22) 0%, rgba(14, 24, 48, 0.98) 100%);
+            background: linear-gradient(180deg, rgba(235, 192, 88, 0.20) 0%, rgba(18, 19, 24, 0.98) 100%);
             box-shadow: 0 0 18px var(--gold-glow);
         }
         .score-num {
@@ -669,20 +777,34 @@
         .pos-score { color: #34d399; }
         .neg-score { color: #fb7185; }
 
-        #trixLivePodium, #complexLivePodium, #syrianLivePodium {
-            display: none !important;
-        }
-
         .podium-strip {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
+            gap: 7px;
             align-items: stretch;
             background: rgba(13, 24, 46, 0.95);
             border: 1px solid var(--border-gold);
             border-radius: var(--radius-lg);
-            padding: 10px;
+            padding: 9px;
             margin-bottom: 10px;
+        }
+        .podium-strip.podium-4col {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .podium-4 {
+            background: rgba(148, 163, 184, 0.10);
+            border: 1px solid rgba(148, 163, 184, 0.28);
+        }
+        .game-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 10px;
+            padding: 7px 10px;
+            border-radius: 14px;
+            background: rgba(15, 27, 54, 0.92);
+            border: 1px solid rgba(251, 191, 36, 0.30);
         }
         .podium-col {
             border-radius: var(--radius-md);
@@ -987,7 +1109,7 @@ body.in-game{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 #mediaDockExpandedBody>.row{flex-wrap:wrap;justify-content:center}
 #mediaDockExpandedBody .panel{width:100%!important}
 body.in-game .media-remote-dock{display:none}
-body.in-game.music-pop .media-remote-dock{display:block;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:80}
+body.in-game.music-pop .media-remote-dock{display:block;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:80}
 .hdr-music{display:none!important}
 body.in-game .hdr-music{display:inline-flex!important}
 body.in-game header.card{padding:7px 11px!important}
@@ -1090,6 +1212,373 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
     background: rgba(251, 191, 36, 0.25);
 }
 
+/* ===== v16.0: أيقونات SVG احترافية + تنسيقات الوضع النهاري الكاملة + الحركات ===== */
+.ico-svg {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.ico-svg.sm { width: 16px; height: 16px; }
+.ico-svg.lg { width: 25px; height: 25px; }
+.ico-svg.filled { fill: currentColor; stroke: none; }
+.tool-ico-badge {
+    width: 40px; height: 40px; border-radius: 13px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(235, 192, 88, 0.13);
+    color: var(--gold-bright);
+    border: 1px solid rgba(235, 192, 88, 0.26);
+}
+.modal-card {
+    background: #14151a;
+    animation: modalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalPopIn {
+    from { opacity: 0; transform: scale(0.94) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.podium-strip { background: rgba(18, 19, 24, 0.95); }
+.game-top-bar { background: rgba(24, 25, 31, 0.92); border-color: var(--border-gold); }
+.contract-btn { background: rgba(28, 30, 38, 0.92); border-color: var(--border-subtle); color: var(--text-main); }
+.counter-ctrl { background: #101116; }
+.counter-btn { background: #262833; }
+.challenge-card { background: rgba(24, 25, 31, 0.92); }
+.archive-player-row { background: #121318 !important; border-color: var(--border-subtle) !important; }
+.archive-player-name { color: var(--text-main) !important; }
+.media-remote-dock { background: linear-gradient(145deg, rgba(22, 23, 29, 0.97) 0%, rgba(12, 13, 17, 0.99) 100%); }
+.tarab-item { background: #181920; }
+.squad-saved-pill { background: rgba(26, 27, 34, 0.92); }
+.qr-pass-card { background: radial-gradient(circle at 50% 0%, rgba(235, 192, 88, 0.18) 0%, rgba(18, 19, 24, 0.98) 70%); }
+.home-footer-note { background: rgba(24, 25, 31, 0.85); }
+
+/* --- Light Mode (الوضع العادي النهاري) --- */
+body.light-mode .card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(24, 24, 27, 0.09);
+    box-shadow: 0 8px 26px rgba(24, 24, 27, 0.07);
+}
+body.light-mode header.card {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(184, 130, 24, 0.34);
+    box-shadow: 0 8px 24px rgba(24, 24, 27, 0.07);
+}
+body.light-mode header h1 {
+    background: linear-gradient(90deg, #18181b 0%, #a16f0c 70%, #b88218 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+body.light-mode .panel {
+    background: #f6f3ec;
+    border-color: rgba(24, 24, 27, 0.09);
+}
+body.light-mode .btn-dark {
+    background: #ece8df;
+    color: #18181b;
+    border-color: rgba(24, 24, 27, 0.12);
+}
+body.light-mode .btn-dark.active {
+    background: linear-gradient(135deg, #ebc058 0%, #c8962e 100%);
+    color: #18181b !important;
+    border-color: #b88218;
+}
+body.light-mode .input-box {
+    background: #ffffff;
+    color: #18181b;
+    border-color: rgba(24, 24, 27, 0.18);
+}
+body.light-mode #topPlayersBar button {
+    background: #f2eee6;
+    color: #18181b;
+    border-color: rgba(184, 130, 24, 0.25);
+}
+body.light-mode .primary-nav {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(184, 130, 24, 0.32);
+    box-shadow: 0 10px 30px rgba(24, 24, 27, 0.12);
+}
+body.light-mode .primary-nav button { color: #52525b; }
+body.light-mode .tabs-bar {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(184, 130, 24, 0.30);
+}
+body.light-mode .tab-btn {
+    background: #f2eee6;
+    color: #3f3f46;
+}
+body.light-mode .home-welcome {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(235, 192, 88, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.14) 0%, transparent 55%),
+        linear-gradient(135deg, #ffffff 0%, #f6f2e8 100%);
+    border-color: rgba(184, 130, 24, 0.42);
+    box-shadow: 0 10px 28px rgba(24, 24, 27, 0.08);
+}
+body.light-mode .home-welcome h2,
+body.light-mode .home-section-head span,
+body.light-mode .home-game-card .game-name { color: #18181b; }
+body.light-mode .home-secondary {
+    background: rgba(24, 24, 27, 0.06);
+    border-color: rgba(24, 24, 27, 0.16);
+    color: #18181b;
+}
+body.light-mode .home-game-card {
+    background:
+        radial-gradient(circle at 12% 14%, var(--game-tint) 0%, transparent 62%),
+        linear-gradient(155deg, #ffffff 0%, #faf8f4 100%);
+    color: #18181b;
+    box-shadow: 0 8px 22px rgba(24, 24, 27, 0.07);
+}
+body.light-mode .game-trix { --game-color: #a16f0c; --game-tint: rgba(235, 192, 88, 0.22); --game-border: rgba(184, 130, 24, 0.42); }
+body.light-mode .game-complex { --game-color: #0f766e; --game-tint: rgba(45, 212, 191, 0.18); --game-border: rgba(15, 118, 110, 0.35); }
+body.light-mode .game-syrian { --game-color: #047857; --game-tint: rgba(16, 185, 129, 0.18); --game-border: rgba(5, 150, 105, 0.36); }
+body.light-mode .game-tarneeb { --game-color: #be123c; --game-tint: rgba(225, 29, 72, 0.14); --game-border: rgba(190, 18, 60, 0.34); }
+body.light-mode .home-tools-grid button {
+    background: #ffffff;
+    color: #18181b;
+    border-color: rgba(24, 24, 27, 0.10);
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.05);
+}
+body.light-mode .home-footer-note { background: #ffffff; color: #3f3f46; }
+body.light-mode .score-box {
+    background: #ffffff;
+    border-color: rgba(24, 24, 27, 0.11);
+    box-shadow: 0 4px 14px rgba(24, 24, 27, 0.05);
+}
+body.light-mode .score-box.king-active {
+    background: linear-gradient(180deg, rgba(235, 192, 88, 0.22) 0%, #ffffff 100%);
+}
+body.light-mode .podium-strip { background: #f6f3ec; }
+body.light-mode .podium-col div { color: inherit; }
+body.light-mode .game-top-bar { background: #f6f3ec; }
+body.light-mode .contract-btn { background: #f6f3ec; color: #18181b; border-color: rgba(24, 24, 27, 0.12); }
+body.light-mode .contract-btn.selected {
+    background: linear-gradient(145deg, rgba(235, 192, 88, 0.34), rgba(200, 150, 46, 0.24));
+    color: #18181b;
+}
+body.light-mode .counter-ctrl { background: #ece8df; border-color: rgba(24, 24, 27, 0.14); }
+body.light-mode .counter-btn { background: #d6d1c4; color: #18181b; }
+body.light-mode .modal-backdrop { background: rgba(24, 24, 27, 0.55); }
+body.light-mode .modal-card { background: #ffffff; color: #18181b; }
+body.light-mode .media-remote-dock {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(184, 130, 24, 0.38);
+    box-shadow: 0 10px 28px rgba(24, 24, 27, 0.14);
+}
+body.light-mode .media-ctrl-circle { background: #ece8df; color: #18181b; border-color: rgba(24, 24, 27, 0.12); }
+body.light-mode .tarab-item { background: #f6f3ec; color: #18181b; }
+body.light-mode .challenge-card { background: #ffffff; }
+body.light-mode .archive-player-row { background: #ffffff !important; }
+body.light-mode .badge-gold { background: rgba(184, 130, 24, 0.14); color: #8c6008; border-color: rgba(184, 130, 24, 0.38); }
+body.light-mode .badge-emerald { background: rgba(5, 150, 105, 0.12); color: #047857; border-color: rgba(5, 150, 105, 0.34); }
+body.light-mode .badge-crimson { background: rgba(190, 18, 60, 0.11); color: #be123c; border-color: rgba(190, 18, 60, 0.32); }
+body.light-mode .badge-cyan { background: rgba(15, 118, 110, 0.11); color: #0f766e; border-color: rgba(15, 118, 110, 0.32); }
+body.light-mode .qr-pass-card { background: linear-gradient(160deg, #fffdf7 0%, #f6f1e4 100%); }
+body.light-mode .qr-pass-card h3,
+body.light-mode #liveMyAccountName { color: #18181b !important; }
+body.light-mode .squad-saved-pill { background: #f6f3ec; }
+body.light-mode .squad-saved-pill div { color: #18181b; }
+
+/* ===== v16.1: مؤشر الممالك (عرض فقط) + مشغل الموسيقى العصري والزر العائم ===== */
+.kingdom-pill {
+    background: rgba(28, 30, 38, 0.72);
+    border: 1px solid var(--border-subtle);
+    border-radius: 13px;
+    padding: 7px 4px;
+    text-align: center;
+    pointer-events: none;
+    transition: all 0.25s ease;
+}
+.kingdom-pill .kp-name {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.kingdom-pill .kp-sub {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+.kingdom-pill.active {
+    background: linear-gradient(135deg, rgba(235, 192, 88, 0.24) 0%, rgba(200, 150, 46, 0.16) 100%);
+    border: 1.5px solid var(--gold-bright);
+    box-shadow: 0 4px 14px var(--gold-glow);
+}
+.kingdom-pill.active .kp-name { color: var(--gold-bright); }
+.kingdom-pill.active .kp-sub { color: var(--text-main); }
+.kingdom-pill.done {
+    border-color: rgba(16, 185, 129, 0.42);
+    background: rgba(16, 185, 129, 0.12);
+}
+.kingdom-pill.done .kp-name { color: var(--emerald-bright); }
+body.light-mode .kingdom-pill { background: #f2eee6; }
+body.light-mode .kingdom-pill.active { background: linear-gradient(135deg, rgba(235, 192, 88, 0.30), rgba(200, 150, 46, 0.16)); }
+
+/* مشغل الموسيقى العصري (Dynamic Island Style) */
+.media-remote-dock {
+    border-radius: 24px !important;
+    padding: 11px 13px !important;
+    background: rgba(16, 17, 22, 0.92) !important;
+    border: 1px solid rgba(235, 192, 88, 0.32) !important;
+    backdrop-filter: blur(26px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.media-remote-dock.minimized {
+    padding: 8px 11px !important;
+    border-radius: 22px !important;
+}
+body.light-mode .media-remote-dock {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-color: rgba(184, 130, 24, 0.34) !important;
+    box-shadow: 0 12px 30px rgba(24, 24, 27, 0.12) !important;
+}
+
+.music-art-orb {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(235, 192, 88, 0.22), rgba(16, 185, 129, 0.16));
+    border: 1.5px solid rgba(235, 192, 88, 0.48);
+    color: var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.18s ease, box-shadow 0.25s ease;
+}
+.music-art-orb:active { transform: scale(0.92); }
+.music-art-orb .eq-bars { display: none; }
+.music-art-orb.is-playing {
+    box-shadow: 0 0 16px var(--gold-glow);
+    border-color: var(--gold-bright);
+}
+.music-art-orb.is-playing .orb-note { display: none; }
+.music-art-orb.is-playing .eq-bars { display: flex; }
+
+.eq-bars {
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    height: 16px;
+}
+.eq-bars span {
+    width: 3px;
+    border-radius: 99px;
+    background: currentColor;
+    animation: eqBounce 0.85s ease-in-out infinite alternate;
+}
+.eq-bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
+.eq-bars span:nth-child(2) { height: 15px; animation-delay: 0.22s; }
+.eq-bars span:nth-child(3) { height: 10px; animation-delay: 0.42s; }
+@keyframes eqBounce {
+    0% { transform: scaleY(0.35); }
+    100% { transform: scaleY(1); }
+}
+
+.media-ctrl-play {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #fde68a 0%, #ebc058 55%, #c8962e 100%) !important;
+    color: #09090b !important;
+    box-shadow: 0 4px 14px var(--gold-glow);
+}
+.media-ctrl-circle {
+    background: rgba(36, 38, 48, 0.85) !important;
+    border: 1px solid var(--border-subtle) !important;
+    color: var(--text-main) !important;
+}
+.media-ctrl-circle.active-ctrl {
+    background: rgba(235, 192, 88, 0.22) !important;
+    border-color: var(--gold-bright) !important;
+    color: var(--gold-bright) !important;
+}
+body.light-mode .media-ctrl-circle {
+    background: #ece8df !important;
+    color: #18181b !important;
+}
+body.light-mode .media-ctrl-circle.active-ctrl {
+    background: rgba(184, 130, 24, 0.18) !important;
+    color: #8c6008 !important;
+}
+
+.pro-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(148, 163, 184, 0.28);
+    outline: none;
+    cursor: pointer;
+}
+.pro-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    border: 2px solid #09090b;
+    box-shadow: 0 0 8px var(--gold-glow);
+}
+
+/* زر الموسيقى العائم العصري أثناء اللعب */
+.music-fab {
+    position: fixed;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    left: 14px;
+    z-index: 85;
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(24, 25, 31, 0.94), rgba(12, 13, 17, 0.96));
+    color: var(--gold-bright);
+    border: 1.5px solid var(--border-gold);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 16px var(--gold-glow);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.18s ease, box-shadow 0.25s ease;
+}
+.music-fab .fab-eq { display: none; }
+.music-fab.is-playing {
+    background: linear-gradient(135deg, #fde68a 0%, #ebc058 55%, #c8962e 100%);
+    color: #09090b;
+    border-color: #fef08a;
+    animation: fabPulse 2.2s infinite ease-in-out;
+}
+.music-fab.is-playing .fab-note { display: none; }
+.music-fab.is-playing .fab-eq { display: flex; }
+@keyframes fabPulse {
+    0%, 100% { box-shadow: 0 8px 22px rgba(235, 192, 88, 0.45), 0 0 0 0 rgba(235, 192, 88, 0.42); }
+    50% { box-shadow: 0 8px 24px rgba(235, 192, 88, 0.65), 0 0 0 8px rgba(235, 192, 88, 0); }
+}
+body.light-mode .music-fab {
+    background: rgba(255, 255, 255, 0.95);
+    color: #a16f0c;
+    box-shadow: 0 8px 22px rgba(24, 24, 27, 0.16);
+}
+body.light-mode .music-fab.is-playing {
+    background: linear-gradient(135deg, #ebc058 0%, #c8962e 100%);
+    color: #18181b;
+}
+
     </style>
 </head>
 <body>
@@ -1116,46 +1605,40 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
         <div class="row">
             <div class="row" style="gap: 10px;">
                 <div style="animation: pulseCrown 3.2s infinite ease-in-out;">
-                    <svg id="appLogoSvg" width="54" height="54" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="80" height="80" rx="22" fill="url(#royalBgV10)"/>
-                        <rect x="2" y="2" width="76" height="76" rx="20" stroke="url(#goldRimV10)" stroke-width="2.5"/>
-                        <circle cx="40" cy="38" r="24" fill="url(#centerGlowV10)" opacity="0.55"/>
-                        <!-- Left Dark Royal Card -->
+                    <svg id="appLogoSvg" width="52" height="52" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="80" height="80" rx="22" fill="url(#obsBgV16)"/>
+                        <rect x="2" y="2" width="76" height="76" rx="20" stroke="url(#goldRimV16)" stroke-width="2.2"/>
+                        <circle cx="40" cy="38" r="24" fill="url(#centerGlowV16)" opacity="0.45"/>
                         <g transform="rotate(-14 26 28)">
-                            <rect x="15" y="13" width="26" height="36" rx="5" fill="#0f1b38" stroke="#fbbf24" stroke-width="1.8"/>
-                            <path d="M28 24L33 31L28 38L23 31L28 24Z" fill="#fbbf24"/>
+                            <rect x="15" y="13" width="26" height="36" rx="6" fill="#181920" stroke="#ebc058" stroke-width="1.8"/>
+                            <path d="M28 23L33 31L28 39L23 31L28 23Z" fill="#10b981"/>
                         </g>
-                        <!-- Right White 7 of Hearts Card -->
                         <g transform="rotate(12 52 28)">
-                            <rect x="37" y="12" width="27" height="37" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1.8"/>
-                            <path d="M50.5 28C50.5 28 46.5 23.5 44 26C41.5 28.5 44 33 50.5 37.5C57 33 59.5 28.5 57 26C54.5 23.5 50.5 28 50.5 28Z" fill="#e11d48"/>
+                            <rect x="37" y="12" width="27" height="37" rx="6" fill="#faf8f4" stroke="#c8962e" stroke-width="1.8"/>
+                            <path d="M50.5 27.5C50.5 27.5 46.5 23 44 25.5C41.5 28 44 32.5 50.5 37C57 32.5 59.5 28 57 25.5C54.5 23 50.5 27.5 50.5 27.5Z" fill="#e11d48"/>
                         </g>
-                        <!-- 3D Golden Crown Foreground -->
-                        <path d="M14 55L20 35L32 45L40 29L48 45L60 35L66 55H14Z" fill="url(#crownGoldV10)" stroke="#fef08a" stroke-width="1.6" stroke-linejoin="round"/>
-                        <rect x="16" y="57" width="48" height="6" rx="3" fill="#d97706" stroke="#fef08a" stroke-width="1.2"/>
-                        <circle cx="20" cy="33" r="3" fill="#fef08a"/>
-                        <circle cx="40" cy="27" r="3.6" fill="#fef08a"/>
-                        <circle cx="60" cy="33" r="3" fill="#fef08a"/>
-                        <path d="M40 41L43.5 46.5L40 52L36.5 46.5L40 41Z" fill="#e11d48" stroke="#fef08a" stroke-width="1"/>
+                        <path d="M15 55L21 36L32 45L40 29L48 45L59 36L65 55H15Z" fill="url(#crownGoldV16)" stroke="#fef08a" stroke-width="1.5" stroke-linejoin="round"/>
+                        <rect x="17" y="57.5" width="46" height="5.5" rx="2.75" fill="#b88218" stroke="#fef08a" stroke-width="1.1"/>
+                        <path d="M40 41L43.2 46.2L40 51.4L36.8 46.2L40 41Z" fill="#e11d48" stroke="#fef08a" stroke-width="0.9"/>
                         <defs>
-                            <linearGradient id="royalBgV10" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#132347"/>
-                                <stop offset="0.55" stop-color="#091126"/>
-                                <stop offset="1" stop-color="#050914"/>
+                            <linearGradient id="obsBgV16" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#1e2028"/>
+                                <stop offset="0.55" stop-color="#111216"/>
+                                <stop offset="1" stop-color="#09090b"/>
                             </linearGradient>
-                            <linearGradient id="goldRimV10" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#fef08a"/>
-                                <stop offset="0.5" stop-color="#f59e0b"/>
-                                <stop offset="1" stop-color="#b45309"/>
+                            <linearGradient id="goldRimV16" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f7dfa0"/>
+                                <stop offset="0.5" stop-color="#ebc058"/>
+                                <stop offset="1" stop-color="#9e7018"/>
                             </linearGradient>
-                            <radialGradient id="centerGlowV10" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 38) scale(24)">
-                                <stop stop-color="#fbbf24"/>
-                                <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+                            <radialGradient id="centerGlowV16" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(40 38) scale(24)">
+                                <stop stop-color="#ebc058"/>
+                                <stop offset="1" stop-color="#ebc058" stop-opacity="0"/>
                             </radialGradient>
-                            <linearGradient id="crownGoldV10" x1="14" y1="29" x2="66" y2="60" gradientUnits="userSpaceOnUse">
-                                <stop stop-color="#fef08a"/>
-                                <stop offset="0.45" stop-color="#fbbf24"/>
-                                <stop offset="1" stop-color="#b45309"/>
+                            <linearGradient id="crownGoldV16" x1="15" y1="29" x2="65" y2="60" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#f7dfa0"/>
+                                <stop offset="0.45" stop-color="#ebc058"/>
+                                <stop offset="1" stop-color="#a87619"/>
                             </linearGradient>
                         </defs>
                     </svg>
@@ -1163,7 +1646,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 <div>
                     <div class="row-wrap" style="justify-content: flex-start; gap: 5px;">
                         <h1 style="font-size: 16.5px; font-weight: 900; color: var(--gold-bright);">شِلّة بلس</h1>
-                        <span class="badge badge-cyan" style="font-size: 9px; padding: 2px 7px;">v15.0 Pro • APK & iOS</span>
+                        <span class="badge badge-cyan" style="font-size: 9px; padding: 2px 7px;">v16.2 Pro • OTA Live</span>
                         <span id="liveHeaderIndicator" onclick="switchTab('live')" class="badge badge-emerald" style="cursor: pointer; font-size: 9.5px;">🟢 متصل</span>
                     </div>
                     <p style="font-size: 10.5px; color: var(--text-muted); font-weight: 800; margin-top: 2px;">
@@ -1171,56 +1654,135 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     </p>
                 </div>
             </div>
-            <div class="row" style="gap: 4px;">
-                <button id="tableToggleBtn" onclick="toggleActiveTableSlot()" class="btn-dark active" style="padding: 7px 8px; font-size: 10.5px;" title="تبديل الطاولة عند فتح طاولتين بموبايلين">🃏 طاولة 1</button>
-                <button onclick="event.stopPropagation();openStdCalcModal()" class="btn-dark hdr-music" style="padding: 8px 10px; font-size: 15px;" title="الحاسبة السريعة">🧮</button>
-                <button onclick="openNamesModal()" class="btn-gold" style="padding: 8px 9px; font-size: 11px;">✏️ الأسماء</button>
+            <div class="row" style="gap: 5px;">
+                <button id="themeToggleBtn" onclick="toggleAppTheme()" class="btn-dark" style="padding: 7px 9px; display:inline-flex; align-items:center; justify-content:center;" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل المظهر">
+                    <svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <button id="tableToggleBtn" onclick="toggleActiveTableSlot()" class="btn-dark active" style="padding: 7px 9px; font-size: 10.5px; display:inline-flex; align-items:center; gap:4px;" title="تبديل الطاولة عند فتح طاولتين بموبايلين">طاولة 1</button>
+                <button onclick="event.stopPropagation();openStdCalcModal()" class="btn-dark hdr-music" style="padding: 7px 9px; display:inline-flex; align-items:center; justify-content:center;" title="الحاسبة السريعة">
+                    <svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>
+                </button>
+                <button onclick="openNamesModal()" class="btn-gold" style="padding: 7px 10px; font-size: 11px; display:inline-flex; align-items:center; gap:4px;">
+                    <svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    الأسماء
+                </button>
             </div>
         </div>
 
         <div id="topPlayersBar" class="grid-4" style="margin-top: 10px;"></div>
     </header>
 
-    <!-- 2. شريط اختيار الألعاب الأربع + شريط التنقل السفلي الدائم -->
+    <!-- 2. شريط اختيار الألعاب الأربع + شريط التنقل السفلي الدائم بأيقونات Vector SVG -->
     <nav class="tabs-bar hidden">
-        <button onclick="switchTab('trix')" id="tab-trix" class="tab-btn active">👑<br>تركس</button>
-        <button onclick="switchTab('complex')" id="tab-complex" class="tab-btn">⚡<br>كمبلكس</button>
-        <button onclick="switchTab('syrian41')" id="tab-syrian41" class="tab-btn">🔥<br>سوري 41</button>
-        <button onclick="switchTab('classic')" id="tab-classic" class="tab-btn">🃏<br>طرنيب</button>
+        <button onclick="switchTab('trix')" id="tab-trix" class="tab-btn active">
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M2 17l2-10 5 4 3-6 3 6 5-4 2 10H2z"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
+            <span>تركس</span>
+        </button>
+        <button onclick="switchTab('complex')" id="tab-complex" class="tab-btn">
+            <svg class="ico-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>كمبلكس</span>
+        </button>
+        <button onclick="switchTab('syrian41')" id="tab-syrian41" class="tab-btn">
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2c.5 4.5-3 6.5-3 10.5a5 5 0 0 0 10 0c0-3-2-5.5-2.5-7.5-.5 2-2 2.5-2 2.5C15 5 13.5 3 12 2z"/><path d="M12 22a3 3 0 0 1-3-3c0-1.5 1.5-2.5 3-4 1.5 1.5 3 2.5 3 4a3 3 0 0 1-3 3z"/></svg>
+            <span>سوري 41</span>
+        </button>
+        <button onclick="switchTab('classic')" id="tab-classic" class="tab-btn">
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2C9 7 4 10 4 14a4 4 0 0 0 7 2.6V21h2v-4.4A4 4 0 0 0 20 14c0-4-5-7-8-12z"/></svg>
+            <span>طرنيب</span>
+        </button>
     </nav>
     <nav class="primary-nav" aria-label="التنقل الرئيسي">
-        <button data-primary-nav="home" onclick="switchTab('home')"><span>🏠</span>الرئيسية</button>
-        <button data-primary-nav="games" onclick="switchTab('trix')"><span>🎮</span>الألعاب</button>
-        <button data-primary-nav="challenges" id="tab-challenges" onclick="switchTab('challenges')"><span>🏆</span>التحديات</button>
-        <button data-primary-nav="live" id="tab-live" onclick="switchTab('live')"><span>📡</span>الأونلاين</button>
-        <button data-primary-nav="archive" id="tab-archive" onclick="switchTab('archive')"><span>📊</span>السجل</button>
+        <button data-primary-nav="home" onclick="switchTab('home')">
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+            الرئيسية
+        </button>
+        <button data-primary-nav="games" onclick="switchTab('trix')">
+            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="12" height="16" rx="2"/><path d="M15 7h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8"/><path d="M9 9.5l2.5 3-2.5 3-2.5-3 2.5-3z"/></svg>
+            الألعاب
+        </button>
+        <button data-primary-nav="challenges" id="tab-challenges" onclick="switchTab('challenges')">
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            التحديات
+        </button>
+        <button data-primary-nav="live" id="tab-live" onclick="switchTab('live')">
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2"/></svg>
+            الأونلاين
+        </button>
+        <button data-primary-nav="archive" id="tab-archive" onclick="switchTab('archive')">
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg>
+            السجل
+        </button>
     </nav>
 
-    <!-- SHILLA PLUS 8.0: new product home / navigation layer -->
+    <!-- واجهة الصالة الملكية الرئيسية -->
     <section id="sec-home" class="home-dashboard anim-in">
         <div class="home-welcome card">
-            <div class="home-kicker">مساحة لعبتك • SHILLA PLUS</div>
+            <div class="home-kicker">
+                <svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M2 17l2-10 5 4 3-6 3 6 5-4 2 10H2z"/></svg>
+                صالة الشِلّة • SHILLA PLUS
+            </div>
             <h2>اللعب أحلى مع الشِلّة.</h2>
-            <p>جهّز جلستك، اختار لعبتك، وخلي الحساب علينا.</p>
+            <p>جهّز جلستك، اختار لعبتك، وخلي الحساب والمزامنة علينا.</p>
             <div class="home-actions">
-                <button class="home-primary" onclick="switchTab('trix')">▶ ابدأ جلسة تركس</button>
-                <button class="home-secondary" onclick="switchTab('live')">⌁ الغرف والأونلاين</button>
+                <button class="home-primary" onclick="switchTab('trix')" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+                    <svg class="ico-svg sm" viewBox="0 0 24 24" style="fill:currentColor;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    ابدأ جلسة تركس
+                </button>
+                <button class="home-secondary" onclick="switchTab('live')" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+                    <svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2"/></svg>
+                    الغرف والأونلاين
+                </button>
             </div>
         </div>
         <div class="home-section-head"><div><span>اختار لعبتك</span><small>كل لعبة بواجهة وأدوات تناسبها</small></div><span class="home-live-dot">● جاهز للعب</span></div>
         <div class="home-game-grid">
-            <button class="home-game-card game-trix" onclick="switchTab('trix')"><span class="game-symbol">♛</span><span class="game-name">تركس</span><small>يهودية • شراكة • تدبيل</small><b>ابدأ اللعب <i>←</i></b></button>
-            <button class="home-game-card game-complex" onclick="switchTab('complex')"><span class="game-symbol">✦</span><span class="game-name">كمبلكس</span><small>كل العقود بحساب واحد</small><b>ابدأ اللعب <i>←</i></b></button>
-            <button class="home-game-card game-syrian" onclick="switchTab('syrian41')"><span class="game-symbol">٤١</span><span class="game-name">سوري 41</span><small>تابع النقاط والجولات</small><b>ابدأ اللعب <i>←</i></b></button>
-            <button class="home-game-card game-tarneeb" onclick="switchTab('classic')"><span class="game-symbol">♠</span><span class="game-name">طرنيب</span><small>فرق وطلبات ونتائج</small><b>ابدأ اللعب <i>←</i></b></button>
+            <button class="home-game-card game-trix" onclick="switchTab('trix')">
+                <span class="game-symbol"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M2 17l2-10 5 4 3-6 3 6 5-4 2 10H2z"/><line x1="4" y1="21" x2="20" y2="21"/></svg></span>
+                <span class="game-name">تركس</span>
+                <small>يهودية • شراكة • تدبيل</small>
+                <b>ابدأ اللعب <i>←</i></b>
+            </button>
+            <button class="home-game-card game-complex" onclick="switchTab('complex')">
+                <span class="game-symbol"><svg class="ico-svg lg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+                <span class="game-name">كمبلكس</span>
+                <small>كل العقود بحساب واحد</small>
+                <b>ابدأ اللعب <i>←</i></b>
+            </button>
+            <button class="home-game-card game-syrian" onclick="switchTab('syrian41')">
+                <span class="game-symbol"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 2c.5 4.5-3 6.5-3 10.5a5 5 0 0 0 10 0c0-3-2-5.5-2.5-7.5-.5 2-2 2.5-2 2.5C15 5 13.5 3 12 2z"/></svg></span>
+                <span class="game-name">سوري 41</span>
+                <small>تابع النقاط والجولات</small>
+                <b>ابدأ اللعب <i>←</i></b>
+            </button>
+            <button class="home-game-card game-tarneeb" onclick="switchTab('classic')">
+                <span class="game-symbol"><svg class="ico-svg lg" viewBox="0 0 24 24"><path d="M12 2C9 7 4 10 4 14a4 4 0 0 0 7 2.6V21h2v-4.4A4 4 0 0 0 20 14c0-4-5-7-8-12z"/></svg></span>
+                <span class="game-name">طرنيب</span>
+                <small>فرق وطلبات ونتائج</small>
+                <b>ابدأ اللعب <i>←</i></b>
+            </button>
         </div>
         <div class="home-tools-grid">
-            <button onclick="switchTab('challenges')"><span>🏆</span><strong>التحديات</strong><small>نافس الشِلّة</small></button>
-            <button onclick="switchTab('draw8')"><span>🎲</span><strong>القرعة</strong><small>وزّع اللاعبين</small></button>
-            <button onclick="switchTab('archive')"><span>◷</span><strong>الأرشيف</strong><small>نتائجك السابقة</small></button>
-            <button onclick="openStdCalcModal()"><span>🧮</span><strong>حاسبة عادية</strong><small>حسابات سريعة</small></button>
+            <button onclick="switchTab('challenges')">
+                <span class="tool-ico-badge"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+                <strong>التحديات</strong><small>نافس الشِلّة</small>
+            </button>
+            <button onclick="switchTab('draw8')">
+                <span class="tool-ico-badge"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg></span>
+                <strong>القرعة</strong><small>وزّع اللاعبين</small>
+            </button>
+            <button onclick="switchTab('archive')">
+                <span class="tool-ico-badge"><svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+                <strong>الأرشيف</strong><small>نتائجك السابقة</small>
+            </button>
+            <button onclick="openStdCalcModal()">
+                <span class="tool-ico-badge"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg></span>
+                <strong>حاسبة عادية</strong><small>حسابات سريعة</small>
+            </button>
         </div>
-        <div class="home-footer-note"><span>♬</span> موسيقاك بترافقك بكل الجلسات من المشغّل السفلي</div>
+        <div class="home-footer-note">
+            <svg class="ico-svg sm" style="color:var(--gold-bright);" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            موسيقاك بترافقك بكل الجلسات من المشغّل السفلي
+        </div>
     </section>
 
     <!-- القسم 1: تركس عادي -->
@@ -1250,7 +1812,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
 
             <div class="row" style="margin-bottom: 6px;">
                 <span id="trixCurrentKingdomTitle" style="font-size: 13px; font-weight: 900; color: var(--gold-bright);"></span>
-                <button onclick="unlockAllContracts('trix')" class="badge badge-gold" style="cursor: pointer;">🔓 فتح الطلبات</button>
+                <span class="badge badge-cyan" style="font-size: 10px;">تقدم تلقائي</span>
             </div>
             <div id="trixKingdomsStrip" class="grid-4" style="margin-bottom: 10px;"></div>
             <div id="trixScoreboard" style="margin-bottom: 10px;" class="grid-4"></div>
@@ -1271,9 +1833,9 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
     </section>
 
     <!-- نافذة سجل التركس الطولي: عرض فقط، ولا تغيّر بيانات اللعب أو المزامنة -->
-    <div id="trixVerticalHistoryModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="trixVerticalHistoryTitle" style="position:fixed; inset:0; z-index:9999; background:rgba(2,8,15,.96); padding: max(12px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom)); overflow-y:auto;">
+    <div id="trixVerticalHistoryModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="trixVerticalHistoryTitle" style="position:fixed; inset:0; z-index:9999; background:var(--bg-deep); padding: max(12px, env(safe-area-inset-top)) 10px max(14px, env(safe-area-inset-bottom)); overflow-y:auto;">
         <div style="max-width:760px; margin:0 auto; min-height:100%;">
-            <div class="card" style="position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px; margin-bottom:12px; background:#0c1c2b;">
+            <div class="card" style="position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px; margin-bottom:12px; background:var(--bg-surface);">
                 <div>
                     <div id="trixVerticalHistoryTitle" style="font-size:17px; font-weight:900; color:var(--gold-bright);">📋 سجل التركس الكامل</div>
                     <div id="trixVerticalHistoryMeta" style="font-size:11px; color:var(--text-muted); margin-top:4px;"></div>
@@ -1300,7 +1862,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
 
             <div class="row" style="margin-bottom: 6px;">
                 <span id="complexCurrentKingdomTitle" style="font-size: 13px; font-weight: 900; color: var(--cyan);"></span>
-                <button onclick="unlockAllContracts('complex')" class="badge badge-cyan" style="cursor: pointer;">🔓 فتح الطلبين</button>
+                <span class="badge badge-cyan" style="font-size: 10px;">تقدم تلقائي</span>
             </div>
             <div id="complexKingdomsStrip" class="grid-4" style="margin-bottom: 10px;"></div>
             <div id="complexScoreboard" style="margin-bottom: 10px;" class="grid-4"></div>
@@ -1414,6 +1976,11 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 <button onclick="saveMatchToArchive('classic', 'طرنيب عادي')" class="btn-emerald">💾 حفظ بالأرشيف</button>
             </div>
         </div>
+
+        <div class="card">
+            <div style="font-size: 12.5px; font-weight: 900; color: var(--gold-bright); margin-bottom: 6px;">📝 سجل جولات الطرنيب العادي:</div>
+            <div id="classicHistoryList" style="font-size: 11.5px;"></div>
+        </div>
     </section>
 
     <!-- القسم 5 الجديد: منصة المتصدرين التاريخية وتحديات الشلة -->
@@ -1477,7 +2044,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
     <!-- القسم 7: نظام الأونلاين المطور + بطاقة QR للشلة + الحسابات المتعددة -->
     <section id="sec-live" class="hidden anim-in">
         <!-- تنبيه إنشاء حساب للمستخدمين الجدد -->
-        <div id="unconfiguredAccountBanner" class="card" style="border: 2px solid var(--gold-bright); text-align: center; background: linear-gradient(145deg, rgba(245,158,11,0.18), rgba(14,23,45,0.96));">
+        <div id="unconfiguredAccountBanner" class="card" style="border: 2px solid var(--gold-bright); text-align: center; background: var(--bg-card);">
             <div style="font-size: 28px; margin-bottom: 4px;">👑</div>
             <h3 style="font-size: 16px; font-weight: 950; color: var(--gold-bright); margin-bottom: 4px;">أنشئ حساب شلّتك الخاص الآن!</h3>
             <p style="font-size: 11.5px; color: var(--text-secondary); margin-bottom: 12px;">لتلعب مع رفقاتك أونلاين وتزامن النتائج والأرشيف على كل موبايلاتكم، أنشئ كود شلة خاص بك أو امسح كود QR من موبايل رفيقك.</p>
@@ -1623,10 +2190,19 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
 
             <div id="archiveStatsStrip" class="panel" style="margin-bottom: 10px; font-size: 11px; color: #fde68a;"></div>
 
+            <div class="grid-3" style="margin-bottom: 8px;">
+                <button onclick="exportArchiveExcelCsv()" class="btn-dark" style="font-size: 11px; padding: 8px 6px; border-color: rgba(16,185,129,0.4);">📊 تصدير Excel</button>
+                <button onclick="exportArchiveJson()" class="btn-dark" style="font-size: 11px; padding: 8px 6px; border-color: var(--border-gold);">💾 نسخة احتياطية</button>
+                <label class="btn-dark" style="display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;padding:8px 6px;border-color:rgba(45,212,191,0.4);">
+                    📥 استعادة سجل
+                    <input type="file" accept=".json,.csv" class="hidden" onchange="importArchiveExcelOrJsonFile(event)">
+                </label>
+            </div>
             <div class="row-wrap" style="gap: 6px; margin-bottom: 10px;">
-                <input id="archiveSearchInput" type="text" oninput="renderArchiveSection()" placeholder="🔍 ابحث باسم اللاعب أو المركز الأول أو التاريخ..." class="input-box" style="flex: 1;">
-                <button onclick="exportArchiveJson()" class="btn-dark" style="font-size: 10.5px; padding: 8px 10px;" title="نسخة احتياطية JSON">💾 JSON</button>
-                <button onclick="clearCurrentArchiveCategory()" class="btn-crimson" style="font-size: 11px; padding: 8px 10px;">🗑️</button>
+                <input id="archiveSearchInput" type="text" oninput="renderArchiveSection()" placeholder="ابحث باسم اللاعب أو المركز الأول أو التاريخ..." class="input-box" style="flex: 1;">
+                <button onclick="if(confirm('هل أنت متأكد من مسح هذا الأرشيف نهائياً؟')) clearCurrentArchiveCategory()" class="btn-crimson" style="font-size: 11px; padding: 8px 11px;" title="مسح الأرشيف المحدد">
+                    <svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                </button>
             </div>
 
             <div id="massiveArchiveContainer" style="max-height: 360px; overflow-y: auto;"></div>
@@ -1635,7 +2211,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
 
     <footer class="text-center" style="margin: 14px 0 32px 0; position: relative; z-index: 1;">
         <div onclick="openDevPortalModal()" class="badge badge-gold" style="padding: 8px 18px; font-size: 12px; cursor: pointer;">
-            👑 شِلّة بلس • <span style="color: #22d3ee;">v15.0 Pro • APK & iOS</span> • <strong>SHILLA PLUS</strong> • <span style="color:#fde047;">BY : karemyseer 2026</span><br><span style="display:block;margin-top:7px;font-size:11px;line-height:1.9;color:var(--text-muted);">للتواصل: <a href="tel:0991134433" style="color:var(--cyan);text-decoration:none;direction:ltr;display:inline-block;">0991134433</a><br><strong style="color:var(--gold-bright);letter-spacing:.5px;">TECH ZONE STORE</strong></span>
+            👑 شِلّة بلس • <span style="color: #22d3ee;">v16.2 Pro • OTA Live</span> • <strong>SHILLA PLUS</strong> • <span style="color:#fde047;">BY : karemyseer 2026</span><br><span style="display:block;margin-top:7px;font-size:11px;line-height:1.9;color:var(--text-muted);">للتواصل: <a href="tel:0991134433" style="color:var(--cyan);text-decoration:none;direction:ltr;display:inline-block;">0991134433</a><br><strong style="color:var(--gold-bright);letter-spacing:.5px;">TECH ZONE STORE</strong></span>
         </div>
     </footer>
 
@@ -1643,38 +2219,58 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
     <!-- بار الموسيقى الزجاجي العائم الموحد (أوفلاين IndexedDB)            -->
     <!-- ================================================================= -->
     <div id="mediaRemoteDock" class="media-remote-dock minimized">
-        <div class="row" style="margin-bottom: 6px;">
-            <div class="row" style="gap: 9px; overflow: hidden; flex: 1;">
-                <div id="mediaVinylDisc" onclick="mediaRemoteCommand('toggle')" class="vinyl-disc" style="cursor: pointer;"></div>
-                <div class="md-info" style="overflow: hidden; flex: 1;">
-                    <div id="mediaControllerTitle" style="font-size: 11.5px; font-weight: 900; color: var(--gold-bright); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">🎵 المكتبة فاضية — أضف أغاني</div>
-                    <div id="mediaSubStatus" style="font-size: 9.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
+        <div class="row" style="gap: 9px;">
+            <div class="row" style="gap: 10px; overflow: hidden; flex: 1;">
+                <div id="mediaVinylDisc" onclick="mediaRemoteCommand('toggle')" class="music-art-orb" title="تشغيل / إيقاف">
+                    <svg class="ico-svg sm orb-note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+                </div>
+                <div class="md-info" style="overflow: hidden; flex: 1; cursor: pointer;" onclick="toggleMediaDockMinimize()">
+                    <div id="mediaControllerTitle" style="font-size: 12.5px; font-weight: 900; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">المكتبة فاضية — أضف أغاني</div>
+                    <div id="mediaSubStatus" style="font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></div>
                 </div>
             </div>
-            <div class="row md-btns" style="gap: 5px;">
-                <button onclick="mediaRemoteCommand('toggle')" id="mediaPlayPauseBtn" class="media-ctrl-play" title="تشغيل / إيقاف">▶</button>
-                <button onclick="openYoutubeModal()" class="app-chip yt-red">🎼 المكتبة</button>
-                <button onclick="toggleMediaDockMinimize()" id="mediaDockMinBtn" class="btn-dark" style="padding: 4px 8px; font-size: 10px; border-radius: 99px;">🔼</button>
+            <div class="row md-btns" style="gap: 6px;">
+                <button onclick="mediaRemoteCommand('toggle')" id="mediaPlayPauseBtn" class="media-ctrl-play" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">
+                    <svg class="ico-svg sm filled" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <button onclick="openYoutubeModal()" class="app-chip" title="مكتبة الأغاني">
+                    <svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    المكتبة
+                </button>
+                <button onclick="toggleMediaDockMinimize()" id="mediaDockMinBtn" class="media-ctrl-circle" style="width:34px;height:34px;min-height:34px;border-radius:11px;" title="توسيع / تصغير">
+                    <svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+                </button>
             </div>
         </div>
-        <div class="row media-seek-row" style="gap: 7px; margin-bottom: 7px; padding: 0 3px;">
-            <span id="mediaCurrentTime" style="font-size: 9.5px; color: var(--gold-bright); font-weight: 800; direction: ltr; min-width: 32px;">00:00</span>
-            <input id="mediaSeekSlider" type="range" min="0" max="100" value="0" step="0.5" oninput="seekDirectAudio(this.value)" style="flex: 1; accent-color: var(--gold-bright); height: 4px; cursor: pointer;">
-            <span id="mediaDurationTime" style="font-size: 9.5px; color: var(--text-muted); font-weight: 800; direction: ltr; min-width: 32px;">00:00</span>
+        <div class="row media-seek-row" style="gap: 8px; margin-top: 9px; margin-bottom: 8px; padding: 0 2px;">
+            <span id="mediaCurrentTime" style="font-size: 10px; color: var(--gold-bright); font-weight: 800; direction: ltr; min-width: 34px;">00:00</span>
+            <input id="mediaSeekSlider" type="range" min="0" max="100" value="0" step="0.5" oninput="seekDirectAudio(this.value)" class="pro-range" style="flex: 1;">
+            <span id="mediaDurationTime" style="font-size: 10px; color: var(--text-muted); font-weight: 800; direction: ltr; min-width: 34px; text-align: left;">00:00</span>
         </div>
         <div id="mediaDockExpandedBody" class="hidden">
-            <div class="row" style="gap: 8px;">
-                <div class="row" style="gap: 5px; flex: 1; justify-content: center;">
-                    <button onclick="toggleShuffle()" id="mediaShuffleBtn" class="media-ctrl-circle" title="عشوائي">🔀</button>
-                    <button onclick="mediaRemoteCommand('prev')" class="media-ctrl-circle" title="السابق">⏮</button>
-                    <button onclick="mediaRemoteCommand('rw10')" class="media-ctrl-circle" style="font-size: 10px;">-10</button>
-                    <button onclick="mediaRemoteCommand('ff10')" class="media-ctrl-circle" style="font-size: 10px;">+10</button>
-                    <button onclick="mediaRemoteCommand('next')" class="media-ctrl-circle" title="التالي">⏭</button>
-                    <button onclick="toggleRepeat()" id="mediaRepeatBtn" class="media-ctrl-circle" title="تكرار">🔁</button>
+            <div class="row" style="gap: 8px; flex-wrap: wrap;">
+                <div class="row" style="gap: 6px; flex: 1; justify-content: center;">
+                    <button onclick="toggleShuffle()" id="mediaShuffleBtn" class="media-ctrl-circle" title="تشغيل عشوائي">
+                        <svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                    </button>
+                    <button onclick="mediaRemoteCommand('prev')" class="media-ctrl-circle" title="السابق">
+                        <svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+                    </button>
+                    <button onclick="mediaRemoteCommand('rw10')" class="media-ctrl-circle" style="font-size: 10.5px; font-weight: 900;" title="رجوع 10 ثواني">-10</button>
+                    <button onclick="mediaRemoteCommand('ff10')" class="media-ctrl-circle" style="font-size: 10.5px; font-weight: 900;" title="تقديم 10 ثواني">+10</button>
+                    <button onclick="mediaRemoteCommand('next')" class="media-ctrl-circle" title="التالي">
+                        <svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                    </button>
+                    <button onclick="toggleRepeat()" id="mediaRepeatBtn" class="media-ctrl-circle" title="تكرار">
+                        <svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    </button>
                 </div>
-                <div class="row panel" style="gap: 4px; padding: 4px 8px; border-radius: 99px; width: 130px;">
-                    <button onclick="toggleMuteMedia()" id="mediaMuteBtn" style="background: none; color: #fff; font-size: 13px;">🔊</button>
-                    <input id="mediaVolumeSlider" type="range" min="0" max="1" step="0.05" value="1" oninput="setMediaVolumeExact(this.value)" style="flex: 1; min-width: 0; accent-color: var(--gold-bright);">
+                <div class="row panel" style="gap: 6px; padding: 5px 10px; border-radius: 99px; width: 100%;">
+                    <button onclick="toggleMuteMedia()" id="mediaMuteBtn" style="background: none; color: var(--text-main); min-height: 28px; padding: 0 4px; display:inline-flex; align-items:center;" title="كتم الصوت">
+                        <svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    </button>
+                    <input id="mediaVolumeSlider" type="range" min="0" max="1" step="0.05" value="1" oninput="setMediaVolumeExact(this.value)" class="pro-range" style="flex: 1; min-width: 0;">
                 </div>
             </div>
         </div>
@@ -1823,6 +2419,17 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     </div>
                 </div>
 
+                <div class="panel" style="margin-bottom: 10px; border-color: var(--emerald);">
+                    <div style="font-size: 12px; font-weight: 900; color: var(--emerald-bright); margin-bottom: 5px;">⚡ التحديث التلقائي للأندرويد (OTA Live Update)</div>
+                    <p style="font-size: 10.5px; color: var(--text-muted); margin-bottom: 7px;">يحدّث ملف index.html فقط من GitHub Pages فور فتح التطبيق مع بقاء الأغاني المضمّنة محفوظة داخل الـ APK أوفلاين.</p>
+                    <input id="devOtaUrlInput" class="input-box" placeholder="https://karemyseer.github.io/shilla-app/index.html" style="margin-bottom: 7px; font-size: 11px; direction: ltr;">
+                    <div class="grid-2" style="margin-bottom: 6px;">
+                        <button onclick="saveOtaUrlSetting()" class="btn-emerald" style="padding: 8px; font-size: 11px;">💾 حفظ رابط التحديث</button>
+                        <button onclick="checkOtaHtmlUpdate(true)" class="btn-gold" style="padding: 8px; font-size: 11px;">🔄 فحص التحديث الآن</button>
+                    </div>
+                    <button onclick="resetOtaCachedHtml()" class="btn-dark" style="width: 100%; padding: 7px; font-size: 10.5px; color: #fda4af;">↩️ مسح كاش OTA والعودة للنسخة المدمجة بالـ APK</button>
+                </div>
+
                 <div class="panel" style="margin-bottom: 10px;">
                     <div style="font-size: 12px; font-weight: 900; color: var(--gold-bright); margin-bottom: 6px;">📦 تصدير حزمة التطبيق للـ APK (Capacitor)</div>
                     <div class="grid-2">
@@ -1840,13 +2447,14 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
         </div>
     </div>
 
-    <!-- زر الموسيقى العائم الدائم أثناء اللعب -->
-    <button id="floatingMusicFab" onclick="event.stopPropagation();toggleFloatingMusicBar()" title="مشغل الموسيقى" style="position:fixed; bottom:calc(74px + env(safe-area-inset-bottom, 0px)); left:14px; z-index:85; width:50px; height:50px; border-radius:50%; background:linear-gradient(135deg,#fde047,#d97706); color:#060d1a; border:2px solid #fff; box-shadow:0 8px 24px rgba(245,158,11,0.6); display:none; align-items:center; justify-content:center; font-size:22px; font-weight:950;">
-        🎵
+    <!-- زر الموسيقى العائم العصري أثناء اللعب -->
+    <button id="floatingMusicFab" class="music-fab" onclick="event.stopPropagation();toggleFloatingMusicBar()" title="مشغل الموسيقى" aria-label="مشغل الموسيقى">
+        <svg class="ico-svg fab-note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <div class="eq-bars fab-eq" aria-hidden="true"><span></span><span></span><span></span></div>
     </button>
 
     <!-- شريط المقطع الصوتي / الموسيقى الترحيبي عند فتح التطبيق -->
-    <div id="startupBroadcastAudioBar" class="hidden" style="position:fixed; top:calc(12px + env(safe-area-inset-top, 0px)); left:12px; right:12px; max-width:696px; margin:0 auto; z-index:290; background:linear-gradient(135deg,#132347,#091229); border:2px solid var(--gold-bright); border-radius:18px; padding:10px 14px; box-shadow:0 12px 30px rgba(0,0,0,0.85);">
+    <div id="startupBroadcastAudioBar" class="hidden" style="position:fixed; top:calc(12px + env(safe-area-inset-top, 0px)); left:12px; right:12px; max-width:696px; margin:0 auto; z-index:290; background:var(--bg-surface); border:1.5px solid var(--gold-bright); border-radius:18px; padding:10px 14px; box-shadow:0 12px 30px rgba(0,0,0,0.85);">
         <div class="row">
             <div class="row" style="gap:8px; overflow:hidden; flex:1;">
                 <span style="font-size:20px;">🔊</span>
@@ -1977,7 +2585,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
 
     <!-- نافذة الإعلان المنبثق عند فتح التطبيق (مع زر X وتلاشي تلقائي) -->
     <div id="globalPromoAdOverlay" class="modal-backdrop hidden" style="z-index: 300; transition: opacity 0.6s ease;">
-        <div class="modal-card" style="position:relative; padding:12px; max-width:400px; text-align:center; border:2px solid var(--gold-bright); background:#071022;">
+        <div class="modal-card" style="position:relative; padding:12px; max-width:400px; text-align:center; border:2px solid var(--gold-bright); background:var(--bg-surface);">
             <button onclick="dismissGlobalPromoAd()" style="position:absolute; top:10px; left:10px; width:38px; height:38px; min-height:38px; border-radius:50%; background:rgba(244,63,94,0.96); color:#fff; font-size:17px; font-weight:950; z-index:5; box-shadow:0 4px 14px rgba(0,0,0,0.6);">✖</button>
             <div id="globalPromoAdCountdown" class="badge badge-gold" style="position:absolute; top:12px; right:12px; z-index:5; font-size:11px;">يتلاشى خلال 8ث</div>
             <div id="globalPromoAdTitle" style="font-size:14.5px; font-weight:950; color:var(--gold-bright); margin: 6px 40px 10px 40px;"></div>
@@ -2014,7 +2622,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     activeContract: 'sheikh',
                     lockedContracts: [[], [], [], []],
                     history: [],
-                    sheikh: { eater: 0, doubled: false, owner: 1 },
+                    sheikh: { eater: 0, doubled: false, owner: 2 },
                     banat: [
                         { eater: null, doubled: false, owner: 0 },
                         { eater: null, doubled: false, owner: 0 },
@@ -2038,7 +2646,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     temp: {
                         sheikhEater: 0,
                         sheikhDoubled: false,
-                        sheikhOwner: 1,
+                        sheikhOwner: 2,
                         banatCount: [1, 1, 1, 1],
                         dinariCount: [4, 3, 3, 3],
                         latooshCount: [4, 3, 3, 3],
@@ -2103,50 +2711,102 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
 
         let state = loadState();
         let activeSevenHeartsGame = 'trix';
+        let currentActiveTab = 'home';
 
-        // دالة حساب المراكز (الأول 🥇، الثاني 🥈، الثالث 🥉، الرابع) لأي لعبة
+        function getDefaultKingdomOrder(firstIdx, mode) {
+            const p = ((Number(firstIdx) || 0) % 4 + 4) % 4;
+            if (mode === 'teams') {
+                // في الشراكة: فريق 1 (0 و 1) وفريق 2 (2 و 3) — تناوب تلقائي بين الفريقين
+                const map = {
+                    0: [0, 2, 1, 3],
+                    1: [1, 3, 0, 2],
+                    2: [2, 0, 3, 1],
+                    3: [3, 1, 2, 0]
+                };
+                return map[p];
+            }
+            return [p, (p + 1) % 4, (p + 2) % 4, (p + 3) % 4];
+        }
+
+        function getDefaultOpponentIdx(eaterIdx, mode) {
+            const e = ((Number(eaterIdx) || 0) % 4 + 4) % 4;
+            if (mode === 'teams') return e <= 1 ? 2 : 0;
+            return (e + 1) % 4;
+        }
+
+        // دالة حساب المراكز مع دعم التعادل وعدم إعطاء ميداليات وهمية عند الصفر
         function computeRankedStandings(namesArr, scoresArr) {
             const list = namesArr.map((name, idx) => ({
                 idx,
                 name: name || ('لاعب ' + (idx + 1)),
                 score: Number(scoresArr[idx] || 0)
             }));
+            const allZero = list.every(x => x.score === 0);
             list.sort((a, b) => b.score - a.score);
             const topScore = list[0] ? list[0].score : 0;
-            return list.map((item, rankIndex) => ({
-                rank: rankIndex + 1,
-                medal: rankIndex === 0 ? '🥇' : rankIndex === 1 ? '🥈' : rankIndex === 2 ? '🥉' : '4️⃣',
-                label: rankIndex === 0 ? 'المركز الأول' : rankIndex === 1 ? 'المركز الثاني' : rankIndex === 2 ? 'المركز الثالث' : 'المركز الرابع',
-                name: item.name,
-                score: item.score,
-                diffFromFirst: item.score - topScore
-            }));
+            const medals = ['🥇', '🥈', '🥉', '4️⃣'];
+            const labels = ['الأول', 'الثاني', 'الثالث', 'الرابع'];
+            let lastScore = null;
+            let lastRank = 1;
+            return list.map((item, idx) => {
+                if (allZero) {
+                    return {
+                        idx: item.idx,
+                        rank: 0,
+                        medal: '➖',
+                        label: 'بداية',
+                        name: item.name,
+                        score: item.score,
+                        diffFromFirst: 0,
+                        allZero: true
+                    };
+                }
+                const rank = (lastScore !== null && item.score === lastScore) ? lastRank : (idx + 1);
+                lastScore = item.score;
+                lastRank = rank;
+                return {
+                    idx: item.idx,
+                    rank,
+                    medal: medals[rank - 1] || '4️⃣',
+                    label: labels[rank - 1] || 'الرابع',
+                    name: item.name,
+                    score: item.score,
+                    diffFromFirst: item.score - topScore,
+                    allZero: false
+                };
+            });
         }
 
         function buildLivePodiumHtml(standings, isTeamsMode) {
-            if (isTeamsMode || standings.length < 3) {
-                const first = standings[0] || { name: '-', score: 0 };
-                const second = standings[1] || { name: '-', score: 0 };
-                const diff = Math.abs(first.score - second.score);
+            if (!standings || !standings.length) return '';
+            if (standings[0].allZero) {
                 return `
-                    <div class="panel" style="margin-bottom: 9px; padding: 8px 10px; border-color: rgba(251,191,36,0.4);">
+                    <div class="panel" style="margin-bottom: 9px; padding: 7px 10px; border-color: rgba(148,163,184,0.28); text-align: center; font-size: 11.5px; color: var(--text-muted);">
+                        🏁 بانتظار تسجيل أول جولة لعرض الترتيب الحي
+                    </div>`;
+            }
+            if (isTeamsMode || standings.length < 3) {
+                const first = standings[0] || { name: '-', score: 0, medal: '🥇' };
+                const second = standings[1] || { name: '-', score: 0, medal: '🥈' };
+                const diff = Math.abs(first.score - second.score);
+                const isTie = first.score === second.score;
+                return `
+                    <div class="panel" style="margin-bottom: 9px; padding: 8px 10px; border-color: rgba(251,191,36,0.45);">
                         <div class="row-wrap" style="justify-content: space-between; font-size: 12px;">
-                            <span>🥇 <strong>الأول:</strong> <strong style="color:var(--gold-bright);">${E(first.name)}</strong> (${first.score})</span>
-                            <span>🥈 <strong>الثاني:</strong> <strong>${E(second.name)}</strong> (${second.score})</span>
-                            <span class="badge badge-emerald">الفارق: ${diff}</span>
+                            <span>${isTie ? '🤝 <strong>تعادل:</strong>' : '🥇 <strong>الأول:</strong>'} <strong style="color:var(--gold-bright);">${E(first.name)}</strong> (${first.score})</span>
+                            <span>${isTie ? '🤝' : '🥈 <strong>الثاني:</strong>'} <strong>${E(second.name)}</strong> (${second.score})</span>
+                            <span class="badge ${isTie ? 'badge-gold' : 'badge-emerald'}">${isTie ? 'متعادلين' : 'الفارق: ' + diff}</span>
                         </div>
                     </div>`;
             }
-            const medals = ['🥇','🥈','🥉','🏅'];
             const classes = ['podium-1','podium-2','podium-3','podium-4'];
-            const labels = ['الأول','الثاني','الثالث','الرابع'];
-            return `<div class="podium-strip">${[0,1,2,3].map(i => {
-                const p = standings[i] || {name:'—', score:'—'};
-                return `<div class="podium-col ${classes[i]}" style="min-width:0;">
-                    <div style="font-size:${i===0?18:15}px">${medals[i]}</div>
-                    <div style="font-size:9px;color:${i===0?'var(--gold-bright)':'#cbd5e1'};font-weight:900">${labels[i]}</div>
-                    <div style="font-size:11px;font-weight:950;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(p.name)}</div>
-                    <div style="font-size:${i===0?16:14}px;font-weight:950;color:${i===0?'#34d399':'#e2e8f0'}">${p.score}</div>
+            return `<div class="podium-strip podium-4col">${standings.slice(0, 4).map((p, i) => {
+                const cls = classes[Math.min(3, Math.max(0, (p.rank || (i + 1)) - 1))];
+                return `<div class="podium-col ${cls}" style="min-width:0; padding: 7px 4px;">
+                    <div style="font-size:${p.rank===1?17:14}px">${p.medal}</div>
+                    <div style="font-size:9px;color:${p.rank===1?'var(--gold-bright)':'var(--text-secondary)'};font-weight:900">${p.label}</div>
+                    <div style="font-size:10.5px;font-weight:950;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(p.name)}</div>
+                    <div style="font-size:${p.rank===1?15:13}px;font-weight:950;color:${p.score>=0?'#34d399':'#fb7185'}">${p.score}</div>
                 </div>`;
             }).join('')}</div>`;
         }
@@ -2322,6 +2982,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
         function switchTab(tabId) {
             const validTabs = ['home','trix','complex','syrian41','classic','challenges','draw8','live','archive'];
             if (!validTabs.includes(tabId)) tabId = 'home';
+            currentActiveTab = tabId;
             const _ps = document.getElementById('sec-' + tabId); const wasHidden = !_ps || _ps.classList.contains('hidden');
             const home = document.getElementById('sec-home');
             if (home) home.classList.toggle('hidden', tabId !== 'home');
@@ -2336,8 +2997,16 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             isMediaDockMinimized = true; applyDockMin();
             const gameNav = document.querySelector('.tabs-bar');
             const primaryNav = document.querySelector('.primary-nav');
-            if (gameNav) gameNav.classList.add('hidden');
-            if (isGame) { if (wasHidden) openGameSetupScreen(tabId); else syncGameChrome(tabId); }
+            if (gameNav) gameNav.classList.toggle('hidden', !isGame);
+            if (isGame) {
+                const hasRounds = state[tabId] && Array.isArray(state[tabId].history) && state[tabId].history.length > 0;
+                if (wasHidden) {
+                    if (hasRounds) openGamePlayScreen(tabId);
+                    else openGameSetupScreen(tabId);
+                } else {
+                    syncGameChrome(tabId);
+                }
+            }
             if (primaryNav) primaryNav.classList.remove('hidden');
             const topPlayers = document.getElementById('topPlayersBar');
             if (topPlayers) topPlayers.classList.toggle('hidden', tabId === 'home');
@@ -2350,14 +3019,25 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
         function renderTopPlayersBar() {
             const bar = document.getElementById('topPlayersBar');
             if (!bar) return;
-            const st = computeRankedStandings(state.players, state.trix.indivScores);
-            const rankMap = {};
-            st.forEach(r => { rankMap[r.name] = r.medal; });
-            bar.innerHTML = state.players.map(p => `
-                <button onclick="openNamesModal()" class="btn-dark" style="padding: 5px 4px; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-                    ${rankMap[p] || '👤'} ${E(p)}
-                </button>
-            `).join('');
+            const isTeamsView = (currentActiveTab === 'classic')
+                || (currentActiveTab === 'trix' && state.trix.mode === 'teams')
+                || (currentActiveTab === 'complex' && state.complex.mode === 'teams');
+            let rankMap = {};
+            if (!isTeamsView) {
+                const scores = currentActiveTab === 'complex' ? state.complex.indivScores
+                    : currentActiveTab === 'syrian41' ? state.syrian41.scores
+                    : state.trix.indivScores;
+                const st = computeRankedStandings(state.players, scores);
+                st.forEach(r => { rankMap[r.idx] = r.allZero ? '👤' : r.medal; });
+            }
+            bar.innerHTML = state.players.map((p, idx) => {
+                const icon = isTeamsView ? (idx <= 1 ? '🟢' : '🔴') : (rankMap[idx] || '👤');
+                return `
+                    <button onclick="openNamesModal()" class="btn-dark" style="padding: 5px 4px; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        ${icon} ${E(p)}
+                    </button>
+                `;
+            }).join('');
             const tBtn = document.getElementById('tableToggleBtn');
             if (tBtn) tBtn.textContent = state.activeTableSlot === 'table2' ? '🃏 طاولة 2' : '🃏 طاولة 1';
         }
@@ -2397,38 +3077,44 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
         function openSevenHeartsModal(gameKey) {
             activeSevenHeartsGame = gameKey || 'trix';
             const gState = state[activeSevenHeartsGame];
+            const isTeams = gState.mode === 'teams';
             const pickGrid = document.getElementById('sevenHeartsPickGrid');
-            pickGrid.innerHTML = state.players.map((p, pIdx) => `
-                <button onclick="selectSevenHeartsHolder(${pIdx})" class="btn-dark ${gState.kingdomOrder[0] === pIdx ? 'active' : ''}" style="padding: 10px;">
-                    7♥️ مع ${E(p)}
-                </button>
-            `).join('');
+            pickGrid.innerHTML = state.players.map((p, pIdx) => {
+                const tTag = isTeams ? ` <span style="font-size:10px;opacity:0.85;">(${pIdx <= 1 ? E(state.teams[0]) : E(state.teams[1])})</span>` : '';
+                return `
+                    <button onclick="selectSevenHeartsHolder(${pIdx})" class="btn-dark ${gState.kingdomOrder[0] === pIdx ? 'active' : ''}" style="padding: 10px;">
+                        7♥️ مع ${E(p)}${tTag}
+                    </button>
+                `;
+            }).join('');
             renderKingdomsOrderSelects(gState.kingdomOrder);
             openModal('sevenHeartsModal');
         }
 
         function selectSevenHeartsHolder(firstPlayerIdx) {
-            const newOrder = [
-                firstPlayerIdx,
-                (firstPlayerIdx + 1) % 4,
-                (firstPlayerIdx + 2) % 4,
-                (firstPlayerIdx + 3) % 4
-            ];
-            state[activeSevenHeartsGame].kingdomOrder = newOrder;
-            state[activeSevenHeartsGame].currentKingdomIdx = 0;
+            const gState = state[activeSevenHeartsGame];
+            const newOrder = getDefaultKingdomOrder(firstPlayerIdx, gState.mode);
+            gState.kingdomOrder = newOrder;
+            gState.currentKingdomIdx = 0;
             renderKingdomsOrderSelects(newOrder);
             saveState(activeSevenHeartsGame);
             renderAll();
-            showToast(`7♥️ بدأت المملكة الأولى عند: ${state.players[firstPlayerIdx]}`);
+            showToast(gState.mode === 'teams'
+                ? `7♥️ بدأت المملكة الأولى عند ${state.players[firstPlayerIdx]} (بالتناوب بين الفريقين)`
+                : `7♥️ بدأت المملكة الأولى عند: ${state.players[firstPlayerIdx]}`);
         }
 
         function renderKingdomsOrderSelects(orderArr) {
             const box = document.getElementById('kingdomsOrderSelects');
+            const isTeams = state[activeSevenHeartsGame] && state[activeSevenHeartsGame].mode === 'teams';
             box.innerHTML = [0, 1, 2, 3].map(kIdx => `
                 <div class="row panel" style="padding: 6px 10px;">
                     <span style="font-size: 12px; font-weight: 900; color: var(--gold-bright);">المملكة ${kIdx + 1}:</span>
                     <select id="kOrderSel_${kIdx}" class="input-box" style="width: 65%; padding: 5px 8px;">
-                        ${state.players.map((p, pIdx) => `<option value="${pIdx}" ${orderArr[kIdx] === pIdx ? 'selected' : ''}>${E(p)}</option>`).join('')}
+                        ${state.players.map((p, pIdx) => {
+                            const tLbl = isTeams ? ` (${pIdx <= 1 ? state.teams[0] : state.teams[1]})` : '';
+                            return `<option value="${pIdx}" ${orderArr[kIdx] === pIdx ? 'selected' : ''}>${E(p + tLbl)}</option>`;
+                        }).join('')}
                     </select>
                 </div>
             `).join('');
@@ -2453,9 +3139,47 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
         }
 
         function setGamePlayMode(gameKey, mode) {
-            state[gameKey].mode = mode;
+            const g = state[gameKey];
+            g.mode = mode;
+            if (!g.history || g.history.length === 0) {
+                g.kingdomOrder = getDefaultKingdomOrder(g.kingdomOrder[0] || 0, mode);
+            }
+            if (gameKey === 'trix' && g.sheikh && isSameSide(g.sheikh.eater, g.sheikh.owner, mode)) {
+                g.sheikh.owner = getDefaultOpponentIdx(g.sheikh.eater, mode);
+            }
+            if (gameKey === 'complex' && g.temp && isSameSide(g.temp.sheikhEater, g.temp.sheikhOwner, mode)) {
+                g.temp.sheikhOwner = getDefaultOpponentIdx(g.temp.sheikhEater, mode);
+            }
             saveState(gameKey);
             renderAll();
+        }
+
+        function resetSingleGame(gameKey) {
+            const names = { trix: 'التركس العادي', complex: 'تركس كمبلكس', syrian41: 'الطرنيب السوري 41', classic: 'الطرنيب العادي' };
+            if (!confirm(`هل أنت متأكد من تصفير لعبة (${names[gameKey] || gameKey}) وبدء مباراة جديدة؟`)) return;
+            const fresh = makeFreshGamesObject();
+            if (gameKey === 'trix') {
+                const m = state.trix.mode;
+                state.trix = fresh.trix;
+                state.trix.mode = m;
+                state.trix.kingdomOrder = getDefaultKingdomOrder(0, m);
+            } else if (gameKey === 'complex') {
+                const m = state.complex.mode;
+                state.complex = fresh.complex;
+                state.complex.mode = m;
+                state.complex.kingdomOrder = getDefaultKingdomOrder(0, m);
+            } else if (gameKey === 'syrian41') {
+                state.syrian41 = fresh.syrian41;
+            } else if (gameKey === 'classic') {
+                const t = state.classic.target;
+                const rm = state.classic.ruleMode;
+                state.classic = fresh.classic;
+                state.classic.target = t;
+                if (rm) state.classic.ruleMode = rm;
+            }
+            saveState(gameKey);
+            renderAll();
+            showToast(`🔄 تم تصفير ${names[gameKey] || 'اللعبة'} بنجاح`);
         }
 
         function unlockAllContracts(gameKey) {
@@ -2484,10 +3208,13 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             document.getElementById('trixKingdomsStrip').innerHTML = [0, 1, 2, 3].map(kIdx => {
                 const pName = state.players[tx.kingdomOrder[kIdx]];
                 const doneCount = (tx.lockedContracts[kIdx] || []).length;
+                const isDone = doneCount >= 5;
+                const isCur = tx.currentKingdomIdx === kIdx;
                 return `
-                    <button onclick="gotoKingdom('trix',${kIdx})" class="btn-dark ${tx.currentKingdomIdx === kIdx ? 'active' : ''}" style="font-size: 10.5px; padding: 6px 3px;">
-                        م${kIdx + 1}: ${E(pName)}<br><span style="font-size:9px;opacity:0.8;">(${doneCount}/5)</span>
-                    </button>
+                    <div class="kingdom-pill ${isCur ? 'active' : ''} ${isDone ? 'done' : ''}">
+                        <div class="kp-name">${isDone ? '✓ ' : ''}م${kIdx + 1}: ${E(pName)}</div>
+                        <div class="kp-sub">${doneCount}/5</div>
+                    </div>
                 `;
             }).join('');
 
@@ -2500,27 +3227,34 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 sb.innerHTML = state.players.map((p, idx) => {
                     const sc = tx.indivScores[idx];
                     const isKing = tx.kingdomOrder[tx.currentKingdomIdx] === idx;
+                    const medal = standings[0] && standings[0].allZero ? '' : (rankMedalByIdx[p] || '');
                     return `
                         <div onclick="openNamesModal()" class="score-box ${isKing ? 'king-active' : ''}">
-                            <div style="font-size: 10.5px; font-weight: 900;">${rankMedalByIdx[p] || ''} ${isKing ? '👑 ' : ''}${E(p)}</div>
+                            <div style="font-size: 10.5px; font-weight: 900;">${medal} ${isKing ? '👑 ' : ''}${E(p)}</div>
                             <div class="score-num ${sc >= 0 ? 'pos-score' : 'neg-score'}">${sc}</div>
                         </div>
                     `;
                 }).join('');
             } else {
+                const activeKingIdx = tx.kingdomOrder[tx.currentKingdomIdx];
+                const kingTeamIdx = activeKingIdx <= 1 ? 0 : 1;
                 sb.className = 'grid-2';
                 sb.innerHTML = [0, 1].map(tIdx => {
                     const sc = tx.teamScores[tIdx];
+                    const isKingTeam = kingTeamIdx === tIdx;
                     const pNames = tIdx === 0 ? `${E(state.players[0])} + ${E(state.players[1])}` : `${E(state.players[2])} + ${E(state.players[3])}`;
+                    const medal = standings[0] && standings[0].allZero ? '' : (rankMedalByIdx[state.teams[tIdx]] || '');
                     return `
-                        <div onclick="openNamesModal()" class="score-box">
-                            <div style="font-size: 12.5px; font-weight: 900; color: ${tIdx === 0 ? 'var(--emerald)' : 'var(--crimson)'};">${rankMedalByIdx[state.teams[tIdx]] || ''} ${E(state.teams[tIdx])}</div>
+                        <div onclick="openNamesModal()" class="score-box ${isKingTeam ? 'king-active' : ''}">
+                            <div style="font-size: 12.5px; font-weight: 900; color: ${tIdx === 0 ? 'var(--emerald)' : 'var(--crimson)'};">${medal} ${isKingTeam ? '👑 ' : ''}${E(state.teams[tIdx])}</div>
                             <div style="font-size: 10px; color: var(--text-muted);">${pNames}</div>
                             <div class="score-num ${sc >= 0 ? 'pos-score' : 'neg-score'}">${sc}</div>
                         </div>
                     `;
                 }).join('');
             }
+            const tModeBadge = document.getElementById('trixActiveModeBadge');
+            if (tModeBadge) tModeBadge.textContent = tx.mode === 'teams' ? '🤝 وضع الشراكة (فريقين)' : '👤 وضع اليهودية (4 لاعبين)';
 
             const contracts = [
                 { id: 'sheikh', name: 'شيخ الكبة', icon: '♥️ -75' },
@@ -2569,12 +3303,56 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             const content = document.getElementById('trixVerticalHistoryContent');
             const meta = document.getElementById('trixVerticalHistoryMeta');
             if (!content) return;
-            if (meta) meta.textContent = `${rounds.length} جولة مسجلة • عرض حسب اللاعب`;
+            const isTeams = tx.mode === 'teams';
+            if (meta) meta.textContent = `${rounds.length} جولة مسجلة • ${isTeams ? 'عرض حسب الفرق (شراكة)' : 'عرض حسب اللاعب (يهودية)'}`;
             if (!rounds.length) {
                 content.innerHTML = '<div class="card" style="text-align:center; padding:28px 14px; color:var(--text-muted);">ما في جولات مسجلة حالياً.</div>';
                 return;
             }
             const players = Array.isArray(state.players) ? state.players : [];
+            if (isTeams) {
+                content.innerHTML = [0, 1].map(tIdx => {
+                    const pA = tIdx === 0 ? 0 : 2, pB = tIdx === 0 ? 1 : 3;
+                    const rows = rounds.map((round, roundIdx) => {
+                        const dA = Array.isArray(round.delta) ? Number(round.delta[pA] || 0) : 0;
+                        const dB = Array.isArray(round.delta) ? Number(round.delta[pB] || 0) : 0;
+                        const delta = dA + dB;
+                        const sign = delta > 0 ? '+' : '';
+                        const color = delta > 0 ? 'var(--emerald)' : delta < 0 ? 'var(--crimson)' : 'var(--text-muted)';
+                        const kingdom = Number.isInteger(round.kIdx) ? `مملكة ${round.kIdx + 1}` : (round.king ? `الملك: ${E(round.king)}` : '—');
+                        return `<tr>
+                            <td style="padding:10px 7px; border-bottom:1px solid var(--border-subtle); text-align:center; white-space:nowrap;">${rounds.length - roundIdx}</td>
+                            <td style="padding:10px 7px; border-bottom:1px solid var(--border-subtle);">${E(round.contractName || 'جولة')}<div style="font-size:10px;color:var(--text-muted);">${E(players[pA])}(${dA>=0?'+':''}${dA}) • ${E(players[pB])}(${dB>=0?'+':''}${dB})</div></td>
+                            <td style="padding:10px 7px; border-bottom:1px solid var(--border-subtle); color:var(--text-muted); font-size:11px;">${kingdom}</td>
+                            <td style="padding:10px 7px; border-bottom:1px solid var(--border-subtle); text-align:center; font-weight:900; color:${color}; direction:ltr;">${sign}${delta}</td>
+                        </tr>`;
+                    }).join('');
+                    const total = rounds.reduce((sum, round) => {
+                        const dA = Array.isArray(round.delta) ? Number(round.delta[pA] || 0) : 0;
+                        const dB = Array.isArray(round.delta) ? Number(round.delta[pB] || 0) : 0;
+                        return sum + dA + dB;
+                    }, 0);
+                    const totalColor = total > 0 ? 'var(--emerald)' : total < 0 ? 'var(--crimson)' : 'var(--text-main)';
+                    return `<section class="card" style="margin-bottom:12px; padding:13px; border-color:${tIdx===0?'rgba(16,185,129,.45)':'rgba(244,63,94,.45)'};">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+                            <div>
+                                <div style="font-size:16px; font-weight:900; color:${tIdx===0?'var(--emerald-bright)':'var(--crimson-soft)'};">🤝 ${E(state.teams[tIdx])}</div>
+                                <div style="font-size:11px; color:var(--text-muted);">${E(players[pA])} + ${E(players[pB])}</div>
+                            </div>
+                            <div style="font-size:13px; font-weight:900; color:${totalColor};">المجموع: ${total > 0 ? '+' : ''}${total}</div>
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table style="width:100%; border-collapse:collapse; font-size:12px; min-width:270px;">
+                                <thead><tr style="color:var(--gold-bright); background:rgba(245,158,11,.09);">
+                                    <th style="padding:9px 5px;">#</th><th style="padding:9px 5px; text-align:right;">اللعبة</th><th style="padding:9px 5px; text-align:right;">المملكة</th><th style="padding:9px 5px;">نتيجة الفريق</th>
+                                </tr></thead>
+                                <tbody>${rows}</tbody>
+                            </table>
+                        </div>
+                    </section>`;
+                }).join('');
+                return;
+            }
             content.innerHTML = players.map((player, playerIdx) => {
                 const rows = rounds.map((round, roundIdx) => {
                     const delta = Array.isArray(round.delta) ? Number(round.delta[playerIdx] || 0) : 0;
@@ -2614,15 +3392,16 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             const c = tx.activeContract;
 
             if (c === 'sheikh') {
+                const sameWarn = tx.sheikh.doubled && isSameSide(tx.sheikh.eater, tx.sheikh.owner, tx.mode);
                 box.innerHTML = `
                     <div style="font-size: 12px; font-weight: 900; color: var(--gold-bright); margin-bottom: 6px;">♥️ من أكل شيخ الكبة (-75 / مدبل -150)؟</div>
                     <div class="grid-4" style="margin-bottom: 8px;">
                         ${state.players.map((p, i) => `
-                            <button onclick="state.trix.sheikh.eater=${i};renderTrixCalculatorWidget();" class="btn-dark ${tx.sheikh.eater === i ? 'active' : ''}">${E(p)}</button>
+                            <button onclick="state.trix.sheikh.eater=${i};if(state.trix.sheikh.doubled&&isSameSide(${i},state.trix.sheikh.owner,state.trix.mode)){state.trix.sheikh.owner=getDefaultOpponentIdx(${i},state.trix.mode);}renderTrixCalculatorWidget();" class="btn-dark ${tx.sheikh.eater === i ? 'active' : ''}">${E(p)}</button>
                         `).join('')}
                     </div>
                     <div class="row" style="margin-bottom: 8px;">
-                        <button onclick="state.trix.sheikh.doubled=!state.trix.sheikh.doubled;renderTrixCalculatorWidget();" class="btn-dark ${tx.sheikh.doubled ? 'active' : ''}" style="width: 100%;">
+                        <button onclick="state.trix.sheikh.doubled=!state.trix.sheikh.doubled;if(state.trix.sheikh.doubled&&isSameSide(state.trix.sheikh.eater,state.trix.sheikh.owner,state.trix.mode)){state.trix.sheikh.owner=getDefaultOpponentIdx(state.trix.sheikh.eater,state.trix.mode);}renderTrixCalculatorWidget();" class="btn-dark ${tx.sheikh.doubled ? 'active' : ''}" style="width: 100%;">
                             🔥 تدبيل شيخ الكبة (الآكل -150 وصاحب الورقة +75)
                         </button>
                     </div>
@@ -2633,6 +3412,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                                 <button onclick="state.trix.sheikh.owner=${i};renderTrixCalculatorWidget();" class="btn-dark ${tx.sheikh.owner === i ? 'active' : ''}">${E(p)}</button>
                             `).join('')}
                         </div>
+                        ${sameWarn ? `<div class="badge badge-crimson" style="width:100%;justify-content:center;margin-bottom:8px;">⚠️ تنبيه: الآكل وصاحب الورقة من نفس ${tx.mode==='teams'?'الفريق':'اللاعب'} (سيُطبق حكم الأكل الذاتي)</div>` : ''}
                     ` : ''}
                     <button onclick="commitTrixRound()" class="btn-gold" style="width: 100%; padding: 10px;">✅ تسجيل شيخ الكبة</button>
                 `;
@@ -2642,17 +3422,18 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     <div style="font-size: 12px; font-weight: 900; color: var(--gold-bright); margin-bottom: 8px;">👸 توزيع البنات الأربع (-25 / المدبلة -50 وصاحبها +25):</div>
                     ${suits.map((sName, bIdx) => {
                         const b = tx.banat[bIdx];
+                        const bSameWarn = b.doubled && b.eater !== null && isSameSide(b.eater, b.owner, tx.mode);
                         return `
                             <div class="panel" style="margin-bottom: 6px; padding: 7px;">
                                 <div class="row" style="margin-bottom: 5px;">
                                     <span style="font-size: 11.5px; font-weight: 900;">${sName}</span>
-                                    <button onclick="state.trix.banat[${bIdx}].doubled=!state.trix.banat[${bIdx}].doubled;renderTrixCalculatorWidget();" class="badge ${b.doubled ? 'badge-crimson' : 'badge-gold'}" style="cursor:pointer;">
+                                    <button onclick="const _b=state.trix.banat[${bIdx}];_b.doubled=!_b.doubled;if(_b.doubled&&_b.eater!==null&&isSameSide(_b.eater,_b.owner,state.trix.mode)){_b.owner=getDefaultOpponentIdx(_b.eater,state.trix.mode);}renderTrixCalculatorWidget();" class="badge ${b.doubled ? 'badge-crimson' : 'badge-gold'}" style="cursor:pointer;">
                                         ${b.doubled ? '🔥 مدبلة (-50/+25)' : 'تدبيل البنت'}
                                     </button>
                                 </div>
                                 <div class="grid-4">
                                     ${state.players.map((p, pIdx) => `
-                                        <button onclick="state.trix.banat[${bIdx}].eater=${pIdx};renderTrixCalculatorWidget();" class="btn-dark ${b.eater === pIdx ? 'active' : ''}" style="font-size:10.5px;padding:5px;">أكلها ${E(p)}</button>
+                                        <button onclick="const _b=state.trix.banat[${bIdx}];_b.eater=${pIdx};if(_b.doubled&&isSameSide(${pIdx},_b.owner,state.trix.mode)){_b.owner=getDefaultOpponentIdx(${pIdx},state.trix.mode);}renderTrixCalculatorWidget();" class="btn-dark ${b.eater === pIdx ? 'active' : ''}" style="font-size:10.5px;padding:5px;">أكلها ${E(p)}</button>
                                     `).join('')}
                                 </div>
                                 ${b.doubled ? `
@@ -2662,6 +3443,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                                             <button onclick="state.trix.banat[${bIdx}].owner=${pIdx};renderTrixCalculatorWidget();" class="btn-dark ${b.owner === pIdx ? 'active' : ''}" style="font-size:10px;padding:4px;">${E(p)}</button>
                                         `).join('')}
                                     </div>
+                                    ${bSameWarn ? `<div style="font-size:10px;color:#fda4af;margin-top:4px;font-weight:800;">⚠️ الآكل وصاحب البنت من نفس ${tx.mode==='teams'?'الفريق':'اللاعب'}</div>` : ''}
                                 ` : ''}
                             </div>
                         `;
@@ -2924,7 +3706,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 summary: state.players.map((p, i) => `${p}(${delta[i] >= 0 ? '+' + delta[i] : delta[i]})`).join(' ، ')
             });
 
-            tx.sheikh = { eater: 0, doubled: false, owner: 1 };
+            tx.sheikh = { eater: 0, doubled: false, owner: 2 };
             tx.banat = [
                 { eater: null, doubled: false, owner: 0 },
                 { eater: null, doubled: false, owner: 0 },
@@ -2960,7 +3742,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             const k = last.kIdx !== undefined ? last.kIdx : g.currentKingdomIdx;
             if (last.cid) {
                 g.lockedContracts[k] = g.lockedContracts[k].filter(x => x !== last.cid);
-                g.activeContract = last.cid;
+                g.activeContract = last.cid === 'trix-break' ? 'trix' : last.cid;
             } else {
                 g.lockedContracts[k].pop();
             }
@@ -2989,10 +3771,13 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             document.getElementById('complexKingdomsStrip').innerHTML = [0, 1, 2, 3].map(kIdx => {
                 const pName = state.players[cx.kingdomOrder[kIdx]];
                 const doneCount = (cx.lockedContracts[kIdx] || []).length;
+                const isDone = doneCount >= 2;
+                const isCur = cx.currentKingdomIdx === kIdx;
                 return `
-                    <button onclick="gotoKingdom('complex',${kIdx})" class="btn-dark ${cx.currentKingdomIdx === kIdx ? 'active' : ''}" style="font-size: 10.5px; padding: 6px 3px;">
-                        م${kIdx + 1}: ${E(pName)}<br><span style="font-size:9px;">(${doneCount}/2)</span>
-                    </button>
+                    <div class="kingdom-pill ${isCur ? 'active' : ''} ${isDone ? 'done' : ''}">
+                        <div class="kp-name">${isDone ? '✓ ' : ''}م${kIdx + 1}: ${E(pName)}</div>
+                        <div class="kp-sub">${doneCount}/2</div>
+                    </div>
                 `;
             }).join('');
 
@@ -3000,29 +3785,39 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             standings.forEach(s => { rankMedalByIdx[s.name] = s.medal; });
 
             const sb = document.getElementById('complexScoreboard');
+            const activeKingIdx = cx.kingdomOrder[cx.currentKingdomIdx];
             if (cx.mode === 'individual') {
                 sb.className = 'grid-4';
                 sb.innerHTML = state.players.map((p, idx) => {
                     const sc = cx.indivScores[idx];
+                    const isKing = activeKingIdx === idx;
+                    const medal = standings[0] && standings[0].allZero ? '' : (rankMedalByIdx[p] || '');
                     return `
-                        <div onclick="openNamesModal()" class="score-box">
-                            <div style="font-size: 11px; font-weight: 900;">${rankMedalByIdx[p] || ''} ${E(p)}</div>
+                        <div onclick="openNamesModal()" class="score-box ${isKing ? 'king-active' : ''}">
+                            <div style="font-size: 11px; font-weight: 900;">${medal} ${isKing ? '👑 ' : ''}${E(p)}</div>
                             <div class="score-num ${sc >= 0 ? 'pos-score' : 'neg-score'}">${sc}</div>
                         </div>
                     `;
                 }).join('');
             } else {
+                const kingTeamIdx = activeKingIdx <= 1 ? 0 : 1;
                 sb.className = 'grid-2';
                 sb.innerHTML = [0, 1].map(tIdx => {
                     const sc = cx.teamScores[tIdx];
+                    const isKingTeam = kingTeamIdx === tIdx;
+                    const pNames = tIdx === 0 ? `${E(state.players[0])} + ${E(state.players[1])}` : `${E(state.players[2])} + ${E(state.players[3])}`;
+                    const medal = standings[0] && standings[0].allZero ? '' : (rankMedalByIdx[state.teams[tIdx]] || '');
                     return `
-                        <div onclick="openNamesModal()" class="score-box">
-                            <div style="font-size: 12.5px; font-weight: 900; color: ${tIdx === 0 ? 'var(--emerald)' : 'var(--crimson)'};">${rankMedalByIdx[state.teams[tIdx]] || ''} ${E(state.teams[tIdx])}</div>
+                        <div onclick="openNamesModal()" class="score-box ${isKingTeam ? 'king-active' : ''}">
+                            <div style="font-size: 12.5px; font-weight: 900; color: ${tIdx === 0 ? 'var(--emerald)' : 'var(--crimson)'};">${medal} ${isKingTeam ? '👑 ' : ''}${E(state.teams[tIdx])}</div>
+                            <div style="font-size: 10px; color: var(--text-muted);">${pNames}</div>
                             <div class="score-num ${sc >= 0 ? 'pos-score' : 'neg-score'}">${sc}</div>
                         </div>
                     `;
                 }).join('');
             }
+            const cModeBadge = document.getElementById('complexActiveModeBadge');
+            if (cModeBadge) cModeBadge.textContent = cx.mode === 'teams' ? '🤝 كمبلكس شراكة (فريقين)' : '👤 كمبلكس يهودية (4 لاعبين)';
 
             const locked = cx.lockedContracts[cx.currentKingdomIdx] || [];
             document.getElementById('complexContractsBar').innerHTML = [
@@ -3038,40 +3833,62 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             const calc = document.getElementById('complexCalculatorArea');
             if (cx.activeContract === 'complexAll') {
                 const t = cx.temp;
+                const bSum = t.banatCount.reduce((a, b) => a + (b || 0), 0);
+                const dSum = t.dinariCount.reduce((a, b) => a + (b || 0), 0);
+                const lSum = t.latooshCount.reduce((a, b) => a + (b || 0), 0);
+                const cSameWarn = t.sheikhDoubled && isSameSide(t.sheikhEater, t.sheikhOwner, cx.mode);
                 calc.innerHTML = `
                     <div style="font-size: 12px; font-weight: 900; color: var(--cyan); margin-bottom: 6px;">1. من أكل شيخ الكبة (-75 / مدبل -150)؟</div>
                     <div class="grid-4" style="margin-bottom: 6px;">
                         ${state.players.map((p, i) => `
-                            <button onclick="state.complex.temp.sheikhEater=${i};renderComplexSection();" class="btn-dark ${t.sheikhEater === i ? 'active' : ''}">${E(p)}</button>
+                            <button onclick="state.complex.temp.sheikhEater=${i};if(state.complex.temp.sheikhDoubled&&isSameSide(${i},state.complex.temp.sheikhOwner,state.complex.mode)){state.complex.temp.sheikhOwner=getDefaultOpponentIdx(${i},state.complex.mode);}renderComplexSection();" class="btn-dark ${t.sheikhEater === i ? 'active' : ''}">${E(p)}</button>
                         `).join('')}
                     </div>
-                    <button onclick="state.complex.temp.sheikhDoubled=!state.complex.temp.sheikhDoubled;renderComplexSection();" class="btn-dark ${t.sheikhDoubled ? 'active' : ''}" style="width:100%; margin-bottom:6px; font-size:11.5px;">
+                    <button onclick="state.complex.temp.sheikhDoubled=!state.complex.temp.sheikhDoubled;if(state.complex.temp.sheikhDoubled&&isSameSide(state.complex.temp.sheikhEater,state.complex.temp.sheikhOwner,state.complex.mode)){state.complex.temp.sheikhOwner=getDefaultOpponentIdx(state.complex.temp.sheikhEater,state.complex.mode);}renderComplexSection();" class="btn-dark ${t.sheikhDoubled ? 'active' : ''}" style="width:100%; margin-bottom:6px; font-size:11.5px;">
                         🔥 تدبيل شيخ الكبة (الآكل -150 وصاحب الورقة +75)
                     </button>
                     ${t.sheikhDoubled ? `
                         <div style="font-size: 11px; font-weight: 800; color: var(--emerald); margin-bottom: 4px;">✨ صاحب شيخ الكبة (+75):</div>
-                        <div class="grid-4" style="margin-bottom: 8px;">
+                        <div class="grid-4" style="margin-bottom: 6px;">
                             ${state.players.map((p, i) => `
                                 <button onclick="state.complex.temp.sheikhOwner=${i};renderComplexSection();" class="btn-dark ${t.sheikhOwner === i ? 'active' : ''}">${E(p)}</button>
                             `).join('')}
                         </div>
+                        ${cSameWarn ? `<div class="badge badge-crimson" style="width:100%;justify-content:center;margin-bottom:8px;">⚠️ تنبيه: الآكل وصاحب الورقة من نفس ${cx.mode==='teams'?'الفريق':'اللاعب'}</div>` : ''}
                     ` : ''}
-                    <div style="font-size: 12px; font-weight: 900; color: var(--gold-bright); margin-bottom: 6px;">2. توزيع البنات والديناري واللطوش لكل لاعب:</div>
+                    <div style="font-size: 12px; font-weight: 900; color: var(--gold-bright); margin-bottom: 5px;">2. توزيع البنات والديناري واللطوش لكل لاعب:</div>
+                    <div class="row-wrap" style="gap: 5px; margin-bottom: 8px; justify-content: center;">
+                        <span class="badge ${bSum === 4 ? 'badge-emerald' : 'badge-crimson'}">👸 بنات: ${bSum}/4</span>
+                        <span class="badge ${dSum === 13 ? 'badge-emerald' : 'badge-crimson'}">♦️ ديناري: ${dSum}/13</span>
+                        <span class="badge ${lSum === 13 ? 'badge-emerald' : 'badge-crimson'}">🃏 لطوش: ${lSum}/13</span>
+                    </div>
                     <div class="grid-2" style="margin-bottom: 8px;">
                         ${state.players.map((p, i) => `
                             <div class="panel" style="padding: 7px;">
-                                <div style="font-weight: 900; font-size: 11.5px; margin-bottom: 4px; color: var(--gold-bright);">${E(p)}</div>
-                                <div class="row" style="font-size: 10.5px; margin-bottom: 3px;">
+                                <div style="font-weight: 900; font-size: 11.5px; margin-bottom: 5px; color: var(--gold-bright);">${E(p)}</div>
+                                <div class="row" style="font-size: 10.5px; margin-bottom: 4px;">
                                     <span>👸 بنات:</span>
-                                    <input type="number" min="0" max="4" value="${t.banatCount[i]}" onchange="state.complex.temp.banatCount[${i}]=Math.max(0,parseInt(this.value)||0)" class="input-box" style="width: 55px; padding: 3px; text-align: center;">
+                                    <div class="row" style="gap:4px;">
+                                        <button type="button" onclick="state.complex.temp.banatCount[${i}]=Math.max(0,state.complex.temp.banatCount[${i}]-1);renderComplexSection();" class="counter-btn" style="width:28px;height:28px;min-height:28px;font-size:15px;">-</button>
+                                        <strong style="min-width:18px;text-align:center;">${t.banatCount[i]}</strong>
+                                        <button type="button" onclick="state.complex.temp.banatCount[${i}]=Math.min(4,state.complex.temp.banatCount[${i}]+1);renderComplexSection();" class="counter-btn" style="width:28px;height:28px;min-height:28px;font-size:15px;">+</button>
+                                    </div>
                                 </div>
-                                <div class="row" style="font-size: 10.5px; margin-bottom: 3px;">
+                                <div class="row" style="font-size: 10.5px; margin-bottom: 4px;">
                                     <span>♦️ ديناري:</span>
-                                    <input type="number" min="0" max="13" value="${t.dinariCount[i]}" onchange="state.complex.temp.dinariCount[${i}]=Math.max(0,parseInt(this.value)||0)" class="input-box" style="width: 55px; padding: 3px; text-align: center;">
+                                    <div class="row" style="gap:4px;">
+                                        <button type="button" onclick="state.complex.temp.dinariCount[${i}]=Math.max(0,state.complex.temp.dinariCount[${i}]-1);renderComplexSection();" class="counter-btn" style="width:28px;height:28px;min-height:28px;font-size:15px;">-</button>
+                                        <strong style="min-width:18px;text-align:center;">${t.dinariCount[i]}</strong>
+                                        <button type="button" onclick="state.complex.temp.dinariCount[${i}]=Math.min(13,state.complex.temp.dinariCount[${i}]+1);renderComplexSection();" class="counter-btn" style="width:28px;height:28px;min-height:28px;font-size:15px;">+</button>
+                                    </div>
                                 </div>
                                 <div class="row" style="font-size: 10.5px;">
                                     <span>🃏 لطوش:</span>
-                                    <input type="number" min="0" max="13" value="${t.latooshCount[i]}" onchange="state.complex.temp.latooshCount[${i}]=Math.max(0,parseInt(this.value)||0)" class="input-box" style="width: 55px; padding: 3px; text-align: center;">
+                                    <div class="row" style="gap:4px;">
+                                        <button type="button" onclick="state.complex.temp.latooshCount[${i}]=Math.max(0,state.complex.temp.latooshCount[${i}]-1);renderComplexSection();" class="counter-btn" style="width:28px;height:28px;min-height:28px;font-size:15px;">-</button>
+                                        <strong style="min-width:18px;text-align:center;">${t.latooshCount[i]}</strong>
+                                        <button type="button" onclick="state.complex.temp.latooshCount[${i}]=Math.min(13,state.complex.temp.latooshCount[${i}]+1);renderComplexSection();" class="counter-btn" style="width:28px;height:28px;min-height:28px;font-size:15px;">+</button>
+                                    </div>
                                 </div>
                             </div>
                         `).join('')}
@@ -3151,6 +3968,8 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             });
             cx.temp.trixRank = [];
             cx.temp.sheikhEater = 0;
+            cx.temp.sheikhDoubled = false;
+            cx.temp.sheikhOwner = 2;
             cx.temp.banatCount = [1, 1, 1, 1];
             cx.temp.dinariCount = [4, 3, 3, 3];
             cx.temp.latooshCount = [4, 3, 3, 3];
@@ -3214,7 +4033,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     vBanner.classList.remove('hidden');
                     vBanner.innerHTML = `
                         <div style="font-size: 16px; font-weight: 950; color: var(--gold-bright); margin-bottom: 4px;">🏆 انتهت المباراة! مبروك الفوز</div>
-                        <div style="font-size: 13px; font-weight: 900; color: #fff; margin-bottom: 10px;">
+                        <div style="font-size: 13px; font-weight: 900; color: var(--text-main); margin-bottom: 10px;">
                             🥇 الفائز: <span style="color:var(--emerald-bright);">${E(winInfo.winnerName)} (${winInfo.winnerScore})</span> + شريكه <span style="color:var(--emerald-bright);">${E(winInfo.partnerName)} (${winInfo.partnerScore})</span>
                         </div>
                         <div class="grid-2">
@@ -3254,13 +4073,15 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 const minB = getMinSyrianBid(sc);
                 const isAtMin = sy.bids[idx] <= minB;
                 const partnerName = state.players[idx % 2 === 0 ? idx + 1 : idx - 1];
+                const isT1 = idx <= 1;
+                const medal = standings[0] && standings[0].allZero ? '' : (rankMedalByIdx[p] || '');
                 return `
-                    <div class="panel" style="${minB > 2 ? 'border-color: rgba(251,191,36,0.45);' : ''}">
+                    <div class="panel" style="border-top: 3px solid ${isT1 ? 'var(--emerald)' : 'var(--crimson)'}; ${minB > 2 ? 'border-color: rgba(251,191,36,0.55);' : ''}">
                         <div class="row" style="margin-bottom: 4px;">
-                            <span onclick="openNamesModal()" style="font-size: 12.5px; font-weight: 900; cursor: pointer;">${rankMedalByIdx[p] || ''} ${E(p)}</span>
+                            <span onclick="openNamesModal()" style="font-size: 12.5px; font-weight: 900; cursor: pointer;">${medal} ${E(p)}</span>
                             <button onclick="openScoreAdjustModal('syrian41', ${idx})" class="badge badge-gold" style="padding:2px 6px; font-size:9.5px; min-height:24px;">⚖️ تعديل</button>
                         </div>
-                        <div style="font-size: 9.5px; color: var(--text-muted); margin-bottom:2px;">شريك ${E(partnerName)}</div>
+                        <div style="font-size: 9.5px; color: ${isT1 ? 'var(--emerald-bright)' : 'var(--crimson-soft)'}; font-weight: 800; margin-bottom:2px;">${isT1 ? '🟢' : '🔴'} شريك ${E(partnerName)}</div>
                         <div class="score-num ${sc >= 0 ? 'pos-score' : 'neg-score'}" style="margin-bottom: 6px;">${sc}</div>
                         <div class="row" style="margin-bottom: 4px;">
                             <span style="font-size: 10px; color: var(--gold-bright); font-weight: 800;">الطلب (${minB} إلى 13):</span>
@@ -3458,7 +4279,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     vBanner.classList.remove('hidden');
                     vBanner.innerHTML = `
                         <div style="font-size: 16px; font-weight: 950; color: var(--gold-bright); margin-bottom: 4px;">🏆 انتهت المباراة!</div>
-                        <div style="font-size: 13px; font-weight: 900; color: #fff; margin-bottom: 10px;">
+                        <div style="font-size: 13px; font-weight: 900; color: var(--text-main); margin-bottom: 10px;">
                             🥇 الفائز: <span style="color:var(--emerald-bright);">${E(winInfo.winnerName)} (${winInfo.winnerScore})</span> مقابل (${winInfo.loserScore})
                         </div>
                         <div class="grid-2">
@@ -3491,7 +4312,14 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             const st = computeRankedStandings(state.teams, cl.scores);
             const banner = document.getElementById('classicLeaderBanner');
             if (banner) {
-                banner.innerHTML = `🥇 <strong>المركز الأول:</strong> <span style="color:var(--gold-bright);">${E(st[0].name)}</span> (${st[0].score}) &nbsp;|&nbsp; 🥈 <strong>المركز الثاني:</strong> ${E(st[1].name)} (${st[1].score})`;
+                if (st[0] && st[0].allZero) {
+                    banner.innerHTML = `🏁 <strong>بداية المباراة</strong> — ${E(state.teams[0])} (0) مقابل ${E(state.teams[1])} (0)`;
+                } else if (st[0].score === st[1].score) {
+                    banner.innerHTML = `🤝 <strong>تعادل:</strong> <span style="color:var(--gold-bright);">${E(st[0].name)}</span> (${st[0].score}) مقابل ${E(st[1].name)} (${st[1].score})`;
+                } else {
+                    const diff = Math.abs(st[0].score - st[1].score);
+                    banner.innerHTML = `🥇 <strong>المتصدر:</strong> <span style="color:var(--gold-bright);">${E(st[0].name)}</span> (${st[0].score}) &nbsp;|&nbsp; 🥈 ${E(st[1].name)} (${st[1].score}) &nbsp;<span class="badge badge-emerald" style="font-size:10px;padding:2px 7px;">+${diff}</span>`;
+                }
             }
 
             const isForced10 = (ruleMode === 'custom50') && (cl.scores[cl.bidder] >= 50);
@@ -3520,6 +4348,30 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             document.getElementById('classicTricksGrid').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(tr => `
                 <button onclick="if(!state.classic.gameOver){state.classic.tricks=${tr};renderClassicSection();}" ${winInfo ? 'disabled' : ''} class="btn-dark ${cl.tricks === tr ? 'active' : ''}" style="padding: 6px 2px;">${tr} أكلة</button>
             `).join('');
+
+            const descEl = document.getElementById('classicSetupRuleDesc');
+            if (descEl) {
+                if (ruleMode === 'custom50') {
+                    descEl.innerHTML = '📌 <strong>النظام المعدّل:</strong> المشتري فقط يسجل أكلاته عند النجاح • طلب <strong>13</strong> = <strong>+16 / -16</strong> • طلب <strong>كبوت</strong> = <strong>+26 / -26</strong> • الفريق الذي يصل <strong>50+ نقطة</strong> يُجبر على طلب <strong>10+</strong> أو يمرر الضمان.';
+                } else if (ruleMode === 'both') {
+                    descEl.innerHTML = '📌 <strong>نظام الفريقين:</strong> عند نجاح الطلب يأخذ المشتري أكلاته ويأخذ الخصم أكلاته المتبقية (ما عدا الكبوت = 0 للخصم).';
+                } else {
+                    descEl.innerHTML = '📌 <strong>النظام القياسي:</strong> عند نجاح الطلب يسجل الفريق المشتري أكلاته فقط (والخصم 0) • الـ 13 = +16 • الكبوت = +26.';
+                }
+            }
+
+            const clHistBox = document.getElementById('classicHistoryList');
+            if (clHistBox) {
+                clHistBox.innerHTML = cl.history.length
+                    ? cl.history.slice(0, 12).map((h, i) => {
+                        const d0 = h.delta ? h.delta[0] : 0;
+                        const d1 = h.delta ? h.delta[1] : 0;
+                        const bLbl = h.bid === 14 ? 'كبوت' : (h.bid != null ? h.bid : 'تعديل');
+                        const bidderTxt = h.bidder != null ? ` (المشتري: ${E(state.teams[h.bidder])} طلب ${bLbl} وجاب ${h.tricks})` : ' (تعديل يدوي)';
+                        return `<div style="padding: 5px 0; border-bottom: 1px solid var(--border-subtle);">🃏 <strong>جولة ${cl.history.length - i}:</strong> ${E(state.teams[0])}(${d0>=0?'+':''}${d0}) | ${E(state.teams[1])}(${d1>=0?'+':''}${d1})${bidderTxt}</div>`;
+                    }).join('')
+                    : `<div style="color: var(--text-muted); text-align: center;">لا توجد جولات مسجلة بعد</div>`;
+            }
         }
 
         function commitClassicTarneebRound() {
@@ -3645,22 +4497,22 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     <div class="podium-strip">
                         <div class="podium-col podium-2">
                             <div style="font-size: 16px;">🥈</div>
-                            <div style="font-size: 10px; color: #cbd5e1; font-weight: 800;">المركز الثاني</div>
-                            <div style="font-size: 12px; font-weight: 900; color: #fff;">${E(c2.name)}</div>
+                            <div style="font-size: 10px; color: var(--text-secondary); font-weight: 800;">المركز الثاني</div>
+                            <div style="font-size: 12px; font-weight: 900; color: var(--text-main);">${E(c2.name)}</div>
                             <div style="font-size: 11px; color: #34d399; font-weight: 900;">${c2.wins} فوز 🥇</div>
                             <div style="font-size: 9.5px; color: var(--text-muted);">مجموع: ${c2.totalPts}</div>
                         </div>
                         <div class="podium-col podium-1">
                             <div style="font-size: 21px;">👑🥇</div>
                             <div style="font-size: 10.5px; color: var(--gold-bright); font-weight: 900;">المركز الأول (متصدر الشلة)</div>
-                            <div style="font-size: 14px; font-weight: 900; color: #fff;">${E(c1.name)}</div>
+                            <div style="font-size: 14px; font-weight: 900; color: var(--text-main);">${E(c1.name)}</div>
                             <div style="font-size: 13px; color: #34d399; font-weight: 900;">${c1.wins} فوز 🥇</div>
                             <div style="font-size: 10px; color: #fde68a;">مجموع النقاط: ${c1.totalPts}</div>
                         </div>
                         <div class="podium-col podium-3">
                             <div style="font-size: 16px;">🥉</div>
                             <div style="font-size: 10px; color: #fdba74; font-weight: 800;">المركز الثالث</div>
-                            <div style="font-size: 12px; font-weight: 900; color: #fff;">${E(c3.name)}</div>
+                            <div style="font-size: 12px; font-weight: 900; color: var(--text-main);">${E(c3.name)}</div>
                             <div style="font-size: 11px; color: #fed7aa; font-weight: 900;">${c3.wins} فوز 🥇</div>
                             <div style="font-size: 9.5px; color: var(--text-muted);">مجموع: ${c3.totalPts}</div>
                         </div>
@@ -4090,25 +4942,66 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             else if (cmd === 'rw10') a.currentTime = Math.max(0, a.currentTime - 10);
             else if (cmd === 'ff10' && a.duration) a.currentTime = Math.min(a.duration, a.currentTime + 10);
         }
-        function toggleShuffle() { shuffleOn = !shuffleOn; updateMediaDockUI(); }
-        function toggleRepeat() { repeatMode = repeatMode === 'all' ? 'one' : repeatMode === 'one' ? 'off' : 'all'; updateMediaDockUI(); }
+        function toggleShuffle() {
+            shuffleOn = !shuffleOn;
+            updateMediaDockUI();
+            showToast(shuffleOn ? 'تم تفعيل التشغيل العشوائي' : 'تم إيقاف التشغيل العشوائي', 1600);
+        }
+        function toggleRepeat() {
+            repeatMode = repeatMode === 'all' ? 'one' : repeatMode === 'one' ? 'off' : 'all';
+            updateMediaDockUI();
+            const msg = repeatMode === 'one' ? 'تكرار الأغنية الحالية (1)' : repeatMode === 'all' ? 'تكرار القائمة بالكامل' : 'إيقاف التكرار';
+            showToast(msg, 1600);
+        }
 
         function updateMediaDockUI() {
             try { if ('mediaSession' in navigator) { const _q = curQ(), _m = curIdx >= 0 ? _q[curIdx] : null; if (_m) { navigator.mediaSession.metadata = new MediaMetadata({ title: _m.title, artist: _m.artist || '' }); navigator.mediaSession.setActionHandler('nexttrack', () => stepTrack(1)); navigator.mediaSession.setActionHandler('previoustrack', () => stepTrack(-1)); } } } catch (e) {}
             const q = curQ(), m = curIdx >= 0 ? q[curIdx] : null;
-            document.getElementById('mediaPlayPauseBtn').textContent = isRemotePlaying ? '⏸' : '▶';
-            document.getElementById('mediaVinylDisc').classList.toggle('vinyl-spinning', isRemotePlaying);
-            document.getElementById('mediaControllerTitle').textContent = m ? `🎵 ${m.artist} - ${m.title}` : (lib.length || staticTracks.length ? '🎵 اضغط ▶ للتشغيل' : '🎵 المكتبة فاضية — أضف أغاني');
-            document.getElementById('mediaSubStatus').textContent = m ? `${curIdx + 1}/${q.length} • ${qKind === 'lib' ? '📴 أوفلاين' : qKind === 'static' ? '📴 مضمّنة بالتطبيق' : '🌐 معاينة 30ث'}` : `${lib.length} أغنية محفوظة • ${staticTracks.length} مضمّنة`;
+            const ppBtn = document.getElementById('mediaPlayPauseBtn');
+            if (ppBtn) {
+                ppBtn.innerHTML = isRemotePlaying
+                    ? '<svg class="ico-svg sm filled" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
+                    : '<svg class="ico-svg sm filled" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+            }
+            const orb = document.getElementById('mediaVinylDisc');
+            if (orb) orb.classList.toggle('is-playing', isRemotePlaying);
+            const fab = document.getElementById('floatingMusicFab');
+            if (fab) fab.classList.toggle('is-playing', isRemotePlaying);
+            const shBtn = document.getElementById('mediaShuffleBtn');
+            if (shBtn) shBtn.classList.toggle('active-ctrl', !!shuffleOn);
+            const rpBtn = document.getElementById('mediaRepeatBtn');
+            if (rpBtn) {
+                rpBtn.classList.toggle('active-ctrl', repeatMode !== 'off');
+                rpBtn.innerHTML = repeatMode === 'one'
+                    ? '<svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/><text x="12" y="15" text-anchor="middle" font-size="8.5" font-weight="900" fill="currentColor" stroke="none">1</text></svg>'
+                    : '<svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
+            }
+            document.getElementById('mediaControllerTitle').textContent = m ? `${m.title}` : (lib.length || staticTracks.length ? 'اضغط للتشغيل' : 'المكتبة فاضية — أضف أغاني');
+            document.getElementById('mediaSubStatus').textContent = m ? `${m.artist} • ${curIdx + 1}/${q.length} • ${qKind === 'lib' ? 'أوفلاين' : qKind === 'static' ? 'مضمّنة' : 'معاينة'}` : `${lib.length} محفوظة • ${staticTracks.length} مضمّنة بالتطبيق`;
         }
         function applyDockMin() {
             document.getElementById('mediaRemoteDock').classList.toggle('minimized', isMediaDockMinimized);
             document.getElementById('mediaDockExpandedBody').classList.toggle('hidden', isMediaDockMinimized);
             if (isMediaDockMinimized) document.body.classList.remove('music-pop');
-            document.getElementById('mediaDockMinBtn').textContent = isMediaDockMinimized ? '🔼' : '🔽';
+            const minBtn = document.getElementById('mediaDockMinBtn');
+            if (minBtn) {
+                minBtn.innerHTML = isMediaDockMinimized
+                    ? '<svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>'
+                    : '<svg class="ico-svg sm" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
+            }
+            updateFloatingMusicFabVisibility();
         }
         function toggleMediaDockMinimize() { isMediaDockMinimized = !isMediaDockMinimized; applyDockMin(); }
-        function toggleMuteMedia() { const a = $a(); a.muted = !a.muted; document.getElementById('mediaMuteBtn').textContent = a.muted ? '🔇' : '🔊'; }
+        function toggleMuteMedia() {
+            const a = $a();
+            a.muted = !a.muted;
+            const mb = document.getElementById('mediaMuteBtn');
+            if (mb) {
+                mb.innerHTML = a.muted
+                    ? '<svg class="ico-svg sm" style="color:var(--crimson);" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+                    : '<svg class="ico-svg sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+            }
+        }
         function setMediaVolumeExact(v) { $a().volume = parseFloat(v); }
         function openYoutubeModal() { renderCuratedTarabList(); updateStorageStats(); openModal('youtubeModal'); }
 
@@ -4123,7 +5016,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     <div class="row" style="gap: 9px; overflow: hidden; flex: 1;">
                         <div style="width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,0.08); color: #fbbf24; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">${t.id === pid && isRemotePlaying ? '🔊' : '▶'}</div>
                         <div style="overflow: hidden;">
-                            <div style="font-size: 12px; font-weight: 900; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${E(t.title)}</div>
+                            <div style="font-size: 12px; font-weight: 900; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${E(t.title)}</div>
                             <div style="font-size: 10px; color: var(--gold-bright); font-weight: 700;">${E(t.artist)} • <span style="color: var(--text-muted);">${((t.size || 0) / 1048576).toFixed(1)} MB</span></div>
                         </div>
                     </div>
@@ -4131,7 +5024,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 </div>`).join('')
                 : `<div style="color: var(--text-muted); text-align: center; padding: 14px; font-size: 12px;">${lib.length ? 'ما في نتائج' : 'المكتبة فاضية — اضغط "أضف أغاني من جهازك"'}</div>`;
             const sm = document.getElementById('staticMusicListContainer');
-            if (sm) sm.innerHTML = staticTracks.length ? staticTracks.map((t,i)=>`<div onclick="playAt(${i},'static')" class="tarab-item"><div style="font-size:12px;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">▶ ${E(t.title)}</div><span class="badge badge-emerald">📴 ثابتة</span></div>`).join('') : staticHint();
+            if (sm) sm.innerHTML = staticTracks.length ? staticTracks.map((t,i)=>`<div onclick="playAt(${i},'static')" class="tarab-item"><div style="font-size:12px;font-weight:900;color:var(--text-main);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">▶ ${E(t.title)}</div><span class="badge badge-emerald">📴 ثابتة</span></div>`).join('') : staticHint();
 
         }
 
@@ -4175,14 +5068,14 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 const setup = document.createElement('div');
                 setup.className = 'card setup-screen anim-in';
                 setup.id = key + 'SetupScreen';
-                setup.innerHTML = `<div style="text-align:center;margin-bottom:12px;"><div style="font-size:25px;margin-bottom:4px;">${key === 'trix' ? '👑' : '⚡'}</div><div style="font-size:17px;font-weight:900;color:var(--gold-bright);">إعداد ${key === 'trix' ? 'التركس' : 'الكمبلكس'}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">حدد نمط اللعب والقواعد قبل البدء</div></div><div class="setup-label">👥 نمط اللعب</div><div id="${key}SetupModes" class="row" style="gap:8px;margin-bottom:12px;"></div><div id="${key}SetupPodium" style="margin-bottom:10px;"></div><div id="${key}SetupRule"></div><button class="btn-gold start-game-btn" onclick="openGamePlayScreen('${key}')">▶ ابدأ اللعبة</button>`;
+                setup.innerHTML = `<div style="text-align:center;margin-bottom:12px;"><div style="font-size:25px;margin-bottom:4px;">${key === 'trix' ? '👑' : '⚡'}</div><div style="font-size:17px;font-weight:900;color:var(--gold-bright);">إعداد ${key === 'trix' ? 'التركس' : 'الكمبلكس'}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">حدد نمط اللعب والقواعد قبل البدء</div></div><div class="setup-label">👥 نمط اللعب</div><div id="${key}SetupModes" class="row" style="gap:8px;margin-bottom:12px;"></div><div id="${key}SetupRule"></div><button class="btn-gold start-game-btn" onclick="openGamePlayScreen('${key}')">▶ ابدأ اللعبة</button>`;
                 original.parentNode.insertBefore(setup, original);
                 if (modeRow) {
                     const modeButtons = modeRow.querySelectorAll('#' + key + 'ModeIndiv, #' + key + 'ModeTeams');
                     modeButtons.forEach(b => document.getElementById(key + 'SetupModes').appendChild(b));
                     if (modeRow.children.length === 0) modeRow.remove();
                 }
-                if (podium) document.getElementById(key + 'SetupPodium').appendChild(podium);
+                // Keep live podium inside the active game play screen so players see rankings live
                 if (rule) {
                     rule.classList.add('setup-rule');
                     document.getElementById(key + 'SetupRule').appendChild(rule);
@@ -4190,11 +5083,16 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 original.classList.add('game-screen');
                 original.id = key + 'GameScreen';
                 original.classList.add('hidden');
-                const back = document.createElement('button');
-                back.className = 'btn-dark'; back.style.cssText = 'width:100%;margin-bottom:9px;padding:11px;';
-                back.textContent = '↩ العودة لإعدادات اللعبة';
-                back.onclick = () => openGameSetupScreen(key);
-                original.insertBefore(back, original.firstChild);
+                const topBar = document.createElement('div');
+                topBar.className = 'game-top-bar';
+                topBar.innerHTML = `
+                    <span id="${key}ActiveModeBadge" class="badge badge-gold" style="font-size:11px;">👤 وضع اليهودية</span>
+                    <div class="row" style="gap:5px;">
+                        <button type="button" onclick="openGameSetupScreen('${key}')" class="btn-dark" style="min-height:36px;padding:5px 9px;font-size:11px;">⚙️ الإعدادات</button>
+                        <button type="button" onclick="resetSingleGame('${key}')" class="btn-dark" style="min-height:36px;padding:5px 9px;font-size:11px;color:#fda4af;">🔄 تصفير</button>
+                    </div>
+                `;
+                original.insertBefore(topBar, original.firstChild);
                 section.dataset.setupBuilt = '1';
             });
         }
@@ -4206,7 +5104,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             const _sec = document.getElementById('sec-' + k); if (_sec) _sec.classList.toggle('setup-on', sv);
             document.body.classList.toggle('in-game', !sv);
             document.body.classList.remove('music-pop');
-            const nav = document.querySelector('.tabs-bar'); if (nav) nav.classList.add('hidden');
+            const nav = document.querySelector('.tabs-bar'); if (nav) nav.classList.remove('hidden');
         }
         function buildExtraSetupScreens() {
             const mk = (key, icon, title, sub, controls) => {
@@ -4218,13 +5116,29 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 setup.innerHTML = `<div style="text-align:center;margin-bottom:12px;"><div style="font-size:30px;margin-bottom:4px;">${icon}</div><div style="font-size:18px;font-weight:900;color:var(--gold-bright);">${title}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${sub}</div></div>${controls}<button class="btn-gold start-game-btn" onclick="openGamePlayScreen('${key}')">▶ ابدأ اللعبة</button>`;
                 original.parentNode.insertBefore(setup, original);
                 original.id = key + 'GameScreen'; original.classList.add('game-screen', 'hidden');
-                const back = document.createElement('button');
-                back.className = 'btn-dark'; back.style.cssText = 'width:100%;margin-bottom:9px;padding:11px;';
-                back.textContent = '↩ العودة لإعدادات اللعبة'; back.onclick = () => openGameSetupScreen(key);
-                original.insertBefore(back, original.firstChild);
+                const topBar = document.createElement('div');
+                topBar.className = 'game-top-bar';
+                topBar.innerHTML = `
+                    <span class="badge badge-gold" style="font-size:11px;">${icon} ${title.replace('إعداد ', '')}</span>
+                    <div class="row" style="gap:5px;">
+                        <button type="button" onclick="openGameSetupScreen('${key}')" class="btn-dark" style="min-height:36px;padding:5px 9px;font-size:11px;">⚙️ الإعدادات</button>
+                        <button type="button" onclick="resetSingleGame('${key}')" class="btn-dark" style="min-height:36px;padding:5px 9px;font-size:11px;color:#fda4af;">🔄 تصفير</button>
+                    </div>
+                `;
+                original.insertBefore(topBar, original.firstChild);
                 section.dataset.setupBuilt = '1';
             };
-            ['trix', 'complex'].forEach(k => { const box = document.getElementById(k + 'SetupModes'); if (box) [k + 'ModeIndiv', k + 'ModeTeams'].forEach(id => { const b = document.getElementById(id); if (b && b.parentNode !== box) box.appendChild(b); }); });
+            ['trix', 'complex'].forEach(k => {
+                const box = document.getElementById(k + 'SetupModes');
+                if (box) [k + 'ModeIndiv', k + 'ModeTeams'].forEach(id => {
+                    const b = document.getElementById(id);
+                    if (b && b.parentNode !== box) {
+                        const oldParent = b.parentNode;
+                        box.appendChild(b);
+                        if (oldParent && oldParent.classList.contains('trix-mode-tools') && oldParent.children.length === 0) oldParent.remove();
+                    }
+                });
+            });
             const classicControlsHtml = `
                 <div class="setup-label">🏁 1. سقف الفوز</div>
                 <div id="classicSetupModes" class="row" style="gap:8px; margin-bottom:10px;"></div>
@@ -4330,6 +5244,10 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
         }
 
         function saveMatchToArchive(gameKey, gameTitle) {
+            const gObj = state[gameKey];
+            if (gObj && Array.isArray(gObj.history) && gObj.history.length === 0) {
+                if (!confirm('لم يتم تسجيل أي جولة بعد بهذه اللعبة. هل تريد حفظها بالأرشيف على أي حال؟')) return;
+            }
             let standings = [];
             let summary = '';
             if (gameKey === 'classic') {
@@ -4374,10 +5292,25 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             state.archive = getAllArchivedMatches();
 
             const d = makeFreshGamesObject();
-            if (gameKey === 'trix') { const m = state.trix.mode; state.trix = d.trix; state.trix.mode = m; }
-            else if (gameKey === 'complex') { const m = state.complex.mode; state.complex = d.complex; state.complex.mode = m; }
-            else if (gameKey === 'syrian41') state.syrian41 = d.syrian41;
-            else if (gameKey === 'classic') { const t = state.classic.target; state.classic = d.classic; state.classic.target = t; }
+            if (gameKey === 'trix') {
+                const m = state.trix.mode;
+                state.trix = d.trix;
+                state.trix.mode = m;
+                state.trix.kingdomOrder = getDefaultKingdomOrder(0, m);
+            } else if (gameKey === 'complex') {
+                const m = state.complex.mode;
+                state.complex = d.complex;
+                state.complex.mode = m;
+                state.complex.kingdomOrder = getDefaultKingdomOrder(0, m);
+            } else if (gameKey === 'syrian41') {
+                state.syrian41 = d.syrian41;
+            } else if (gameKey === 'classic') {
+                const t = state.classic.target;
+                const rm = state.classic.ruleMode;
+                state.classic = d.classic;
+                state.classic.target = t;
+                if (rm) state.classic.ruleMode = rm;
+            }
 
             saveState('archive');
             renderAll();
@@ -4772,6 +5705,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
         // =================================================================
         let squadWs = null;
         let wsConnected = false;
+        let _wsCurrentTopic = '';
         let onlineDevicesMap = {};
 
         let _sqTopic = '', _sqKey = null, _sqSig = '';
@@ -4874,6 +5808,22 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 });
             }
 
+            if (Array.isArray(pkt.challenges)) {
+                if (!Array.isArray(state.challenges)) state.challenges = JSON.parse(JSON.stringify(DEFAULT_CHALLENGES));
+                pkt.challenges.forEach(rch => {
+                    if (!rch || !rch.id) return;
+                    const lch = state.challenges.find(x => x.id === rch.id);
+                    if (!lch) {
+                        state.challenges.push(rch);
+                        changed = true;
+                    } else if (rch.done && !lch.done) {
+                        lch.done = true;
+                        lch.winner = rch.winner || lch.winner;
+                        changed = true;
+                    }
+                });
+            }
+
             if (changed) {
                 loadSlotIntoActiveView(state.activeTableSlot);
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -4896,7 +5846,8 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 tableSlots: state.tableSlots,
                 gameTimestamps: state.gameTimestamps,
                 archiveByGame: state.archiveByGame,
-                debts: state.debts
+                debts: state.debts,
+                challenges: state.challenges
             };
         }
 
@@ -4909,13 +5860,26 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             }, _wsReconnectDelay);
             _wsReconnectDelay = Math.min(30000, Math.round(_wsReconnectDelay * 1.7));
         }
-        async function connectSquadRealtimeBridge() { if (!isSquadAccountActive()) return; try { await ensureSquadKeys(); } catch (e) {} _connectSquadBridgeCore(); }
-        function _connectSquadBridgeCore() {
+        async function connectSquadRealtimeBridge(forceReconnect) {
+            if (!isSquadAccountActive()) {
+                if (squadWs) { try { squadWs.close(); } catch (e) {} squadWs = null; wsConnected = false; _wsCurrentTopic = ''; }
+                return;
+            }
+            try { await ensureSquadKeys(); } catch (e) {}
+            _connectSquadBridgeCore(!!forceReconnect);
+        }
+        function _connectSquadBridgeCore(forceReconnect) {
             try {
                 if (!navigator.onLine) return;
-                if (squadWs && (squadWs.readyState === WebSocket.OPEN || squadWs.readyState === WebSocket.CONNECTING)) return;
-                if (squadWs) { try { squadWs.close(); } catch (e) {} }
                 const topic = getSquadTopicHash();
+                if (!forceReconnect && _wsCurrentTopic === topic && squadWs && (squadWs.readyState === WebSocket.OPEN || squadWs.readyState === WebSocket.CONNECTING)) return;
+                if (squadWs) {
+                    const oldSock = squadWs;
+                    squadWs = null;
+                    wsConnected = false;
+                    try { oldSock.close(); } catch (e) {}
+                }
+                _wsCurrentTopic = topic;
                 const wsUrl = `wss://ntfy.sh/${topic}/ws?since=all`;
                 const socket = new WebSocket(wsUrl);
                 squadWs = socket;
@@ -5240,7 +6204,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             target.lastUsed = Date.now();
             onlineDevicesMap = {};
             saveState('players', true);
-            connectSquadRealtimeBridge();
+            connectSquadRealtimeBridge(true);
             setTimeout(() => pullCloudHistorySnapshot(false), 600);
             renderAll();
             showToast(`🦁 تم التبديل إلى حساب (${target.squadCode}) وجاري تحميل النتائج...`);
@@ -5258,7 +6222,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 const first = state.savedSquads[0];
                 state.squadAccount.squadCode = first.squadCode;
                 state.squadAccount.squadPass = first.squadPass;
-                connectSquadRealtimeBridge();
+                connectSquadRealtimeBridge(true);
             }
             saveState('players', true);
             renderAll();
@@ -5276,7 +6240,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             ensureSavedSquadsList();
             onlineDevicesMap = {};
             saveState('players', true);
-            connectSquadRealtimeBridge();
+            connectSquadRealtimeBridge(true);
             renderAll();
             showToast(`🎉 تم إنشاء غرفة شلة جديدة (${newCode}) وتوليد كود الـ QR الخاص بها!`);
         }
@@ -5364,7 +6328,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                         }
                         ensureSavedSquadsList();
                         saveState('players', true);
-                        connectSquadRealtimeBridge();
+                        connectSquadRealtimeBridge(true);
                         setTimeout(() => pullCloudHistorySnapshot(true), 400);
                         renderAll();
                         showToast(`🎉 تم ربط حساب (${state.squadAccount.squadCode}) وتحميل النتائج فوراً!`, 4500);
@@ -5381,8 +6345,10 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 if (b64Part) {
                     const obj = JSON.parse(decodeURIComponent(escape(atob(b64Part))));
                     if (obj && obj.c && obj.p) {
+                        state.squadAccount.isConfigured = true;
                         state.squadAccount.squadCode = String(obj.c).trim().toUpperCase();
                         state.squadAccount.squadPass = String(obj.p).trim();
+                        if (!state.squadAccount.deviceName) state.squadAccount.deviceName = 'موبايل ' + Math.floor(10 + Math.random() * 89);
                         if (Array.isArray(obj.pl) && obj.pl.length === 4) state.players = obj.pl;
                         if (Array.isArray(obj.tm) && obj.tm.length === 2) state.teams = obj.tm;
                         if (Array.isArray(obj.tx) && obj.tx.length === 4) {
@@ -5398,7 +6364,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
 
                         ensureSavedSquadsList();
                         saveState('players', true);
-                        connectSquadRealtimeBridge();
+                        connectSquadRealtimeBridge(true);
                         setTimeout(() => pullCloudHistorySnapshot(true), 450);
                         renderAll();
                         showToast(`🎉 تم الدخول لحساب (${state.squadAccount.squadCode}) وتحميل النتائج فوراً!`, 4500);
@@ -5564,18 +6530,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             ctx.fillText('BY : karemyseer 2026  •  TECH ZONE STORE', W / 2, 930);
 
             const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-            if (!blob) return;
-            const file = new File([blob], `shilla-qr-${acc.squadCode}.png`, { type: 'image/png' });
-            try {
-                if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-                    await navigator.share({ title: `بطاقة QR شلة ${acc.squadCode}`, text: `امسح الكود للانضمام لحساب الشلة (${acc.squadCode}) وتحميل النتائج!`, files: [file] });
-                } else {
-                    const url = URL.createObjectURL(blob), a = document.createElement('a');
-                    a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-                    setTimeout(() => URL.revokeObjectURL(url), 3000);
-                    showToast('🖼️ تم تنزيل بطاقة الـ QR كصورة جاهزة للمشاركة!');
-                }
-            } catch (e) {}
+            await saveOrShareCanvasBlob(blob, `shilla-qr-${acc.squadCode}.png`, `بطاقة QR شلة ${acc.squadCode}`);
         }
 
         function shareSquadInviteLinkWhatsApp() {
@@ -5642,7 +6597,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                             <span style="font-size: 11.5px; font-weight: 900; color: var(--gold-bright);">${g.title}</span>
                             <span class="badge ${g.rounds > 0 ? 'badge-emerald' : 'badge-gold'}" style="font-size: 9.5px; padding: 2px 7px;">${g.rounds > 0 ? `${g.rounds} جولة` : 'جاهزة'}</span>
                         </div>
-                        <div style="font-size: 10.5px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800;">${E(g.summary)}</div>
+                        <div style="font-size: 10.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800;">${E(g.summary)}</div>
                     </div>
                 `).join('');
             }
@@ -5654,7 +6609,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             }
             const qrCap = document.getElementById('squadQrCaptionText');
             if (qrCap) {
-                qrCap.innerHTML = `🔹 الكود: <span style="color:#fff;">${E(code)}</span> &nbsp;|&nbsp; 🔑 السر: <span style="color:#6ee7b7;">${E(state.squadAccount.squadPass)}</span>`;
+                qrCap.innerHTML = `🔹 الكود: <span style="color:var(--text-main);">${E(code)}</span> &nbsp;|&nbsp; 🔑 السر: <span style="color:#6ee7b7;">${E(state.squadAccount.squadPass)}</span>`;
             }
 
             const savedBox = document.getElementById('savedSquadProfilesList');
@@ -5734,10 +6689,11 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                     </div>
                 </div>
                 <button onclick="saveSquadUnifiedAccount()" class="btn-emerald" style="width: 100%; padding: 12px; margin-bottom: 8px;">✅ حفظ الحساب وتحميل النتائج من السحابة</button>
-                <div class="grid-2">
+                <div class="grid-2" style="margin-bottom: 8px;">
                     <button onclick="shareSquadQrCardAsImage()" class="btn-gold" style="font-size: 12px; padding: 9px;">🖼️ مشاركة صورة QR</button>
                     <button onclick="shareSquadInviteLinkWhatsApp()" class="btn-dark" style="font-size: 12px; padding: 9px;">📲 إرسال دعوة واتساب</button>
                 </div>
+                ${isSquadAccountActive() ? `<button onclick="disconnectSquadAccount()" class="btn-crimson" style="width: 100%; padding: 9px; font-size: 12px;">🔌 تسجيل الخروج (العودة للوضع الأوفلاين)</button>` : ''}
             `;
             openModal('syncModal');
         }
@@ -5757,7 +6713,7 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             ensureSavedSquadsList();
             onlineDevicesMap = {};
             saveState('players', true);
-            connectSquadRealtimeBridge();
+            connectSquadRealtimeBridge(true);
             setTimeout(() => pullCloudHistorySnapshot(true), 450);
             renderAll();
             closeModal('syncModal');
@@ -5813,6 +6769,8 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 const fb = window.SHILLA_FIREBASE || {};
                 document.getElementById('devFbApiKey').value = fb.apiKey || '';
                 document.getElementById('devFbProjectId').value = fb.projectId || '';
+                const otaInp = document.getElementById('devOtaUrlInput');
+                if (otaInp) otaInp.value = getOtaHtmlUrl();
                 showToast('🔓 أهلاً بك يا كريم في بوابة المطور');
             } else {
                 showToast('⚠️ الرقم السري غير صحيح');
@@ -5942,18 +6900,18 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
             if (patienceTimerInt) {
                 clearInterval(patienceTimerInt);
                 patienceTimerInt = null;
-                btn.textContent = '⏱️ 30ث';
+                btn.textContent = '⏱️ مؤقّت 30 ثانية';
                 return;
             }
             let left = 30;
-            btn.textContent = `⏱️ ${left}ث`;
+            btn.textContent = `⏱️ ${left}ث (إيقاف)`;
             patienceTimerInt = setInterval(() => {
                 left--;
-                btn.textContent = `⏱️ ${left}ث`;
+                btn.textContent = `⏱️ ${left}ث (إيقاف)`;
                 if (left <= 0) {
                     clearInterval(patienceTimerInt);
                     patienceTimerInt = null;
-                    btn.textContent = '⏱️ 30ث';
+                    btn.textContent = '⏱️ مؤقّت 30 ثانية';
                     showToast('⏰ انتهى وقت التفكير! ارمي ورقتك يا غالي');
                 }
             }, 1000);
@@ -5991,25 +6949,37 @@ body.in-game #topPlayersBar,body.in-game #headerAccountLabel{display:none!import
                 const savedFb = JSON.parse(localStorage.getItem('SHILLA_CUSTOM_FIREBASE') || 'null');
                 if (savedFb && savedFb.apiKey) window.SHILLA_FIREBASE = savedFb;
             } catch (e) {}
-            buildGameSetupScreens(); buildExtraSetupScreens(); switchTab('home');
-            renderAll();
+            buildGameSetupScreens();
+            buildExtraSetupScreens();
             switchTab('home');
             loadArchiveFromIndexedDB();
             initAudioLibrary();
             connectSquadRealtimeBridge();
         });
-    
-        function enhanceGameMenuTiles() {
-            const gameLabel = /(التركس|تركس|الطرنيب|طرنيب|البلوت|بلوت|البلوط|اللطوش|اللّطوش|المدادي|البنات|شيخ الكبة|التات)/;
-            document.querySelectorAll('button').forEach(btn => {
-                if (btn.closest('.media-remote-dock') || btn.closest('.tabs-bar')) return;
-                const label = (btn.innerText || btn.textContent || '').replace(/\s+/g,' ').trim();
-                if (gameLabel.test(label) && label.length < 55) btn.classList.add('game-menu-tile');
-            });
-        }
-        const gameTileObserver = new MutationObserver(() => enhanceGameMenuTiles());
-        gameTileObserver.observe(document.documentElement, {childList:true,subtree:true});
-        document.addEventListener('DOMContentLoaded', enhanceGameMenuTiles);
+
+        // حماية إضافية لمتصفح آيفون (iOS Safari) لمنع التكبير عند النقر المزدوج أو القرص
+        (function setupIosZoomGuard() {
+            const blockGesture = (e) => { e.preventDefault(); };
+            document.addEventListener('gesturestart', blockGesture, { passive: false });
+            document.addEventListener('gesturechange', blockGesture, { passive: false });
+            document.addEventListener('gestureend', blockGesture, { passive: false });
+            document.addEventListener('dblclick', (e) => {
+                const tag = e.target && e.target.tagName;
+                if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', (e) => {
+                const now = Date.now();
+                const tag = e.target && e.target.tagName;
+                if (now - lastTouchEnd <= 280 && tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+                    // touch-action: manipulation يمنع التكبير، وهذا يحمي الأزرار السريعة مثل + و -
+                    if (e.touches && e.touches.length > 1) e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
+        })();
 
 document.addEventListener('click', ev => {
             const d = document.getElementById('mediaRemoteDock');
@@ -6037,21 +7007,23 @@ document.addEventListener('click', ev => {
         function toggleFloatingMusicBar() {
             const isPop = document.body.classList.contains('music-pop');
             if (isPop) {
+                document.body.classList.remove('music-pop');
                 isMediaDockMinimized = true;
                 applyDockMin();
-                document.body.classList.remove('music-pop');
             } else {
+                document.body.classList.add('music-pop');
                 isMediaDockMinimized = false;
                 applyDockMin();
-                document.body.classList.add('music-pop');
             }
+            updateFloatingMusicFabVisibility();
         }
 
         function updateFloatingMusicFabVisibility() {
             const fab = document.getElementById('floatingMusicFab');
             if (!fab) return;
             const inActivePlay = document.body.classList.contains('in-game');
-            fab.style.display = inActivePlay ? 'inline-flex' : 'none';
+            const isPop = document.body.classList.contains('music-pop');
+            fab.style.display = (inActivePlay && !isPop) ? 'inline-flex' : 'none';
         }
         const _origSyncGameChrome = syncGameChrome;
         syncGameChrome = function(k) {
@@ -6665,6 +7637,133 @@ document.addEventListener('click', ev => {
                 setTimeout(() => openModal('welcomeOnboardingModal'), 450);
             }
         });
+        // =================================================================
+        // 17. نظام المظهر الليلي والنهاري (Dark / Light Mode) + تسجيل الخروج الآمن
+        // =================================================================
+        const THEME_STORAGE_KEY = 'SHILLA_THEME_MODE_V16';
+        function applyAppTheme(mode) {
+            const isLight = mode === 'light';
+            document.documentElement.classList.toggle('light-mode', isLight);
+            document.body.classList.toggle('light-mode', isLight);
+            const meta = document.getElementById('metaThemeColor');
+            if (meta) meta.setAttribute('content', isLight ? '#f4f1ea' : '#09090b');
+            const btn = document.getElementById('themeToggleBtn');
+            if (btn) {
+                btn.innerHTML = isLight
+                    ? '<svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+                    : '<svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+                btn.title = isLight ? 'التبديل للوضع الليلي (Obsidian)' : 'التبديل للوضع النهاري (عادي)';
+            }
+        }
+        function toggleAppTheme() {
+            const next = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+            try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
+            applyAppTheme(next);
+            showToast(next === 'light' ? '☀️ تم تفعيل الوضع النهاري' : '🌙 تم تفعيل الوضع الليلي الملكي');
+        }
+        function disconnectSquadAccount() {
+            if (!confirm('هل تريد تسجيل الخروج من حساب الشلة والانتقال للوضع المحلي الأوفلاين؟ (ستبقى بياناتك محفوظة على جهازك)')) return;
+            state.squadAccount.isConfigured = false;
+            onlineDevicesMap = {};
+            if (squadWs) { try { squadWs.close(); } catch (e) {} squadWs = null; wsConnected = false; _wsCurrentTopic = ''; }
+            saveState('players', true);
+            closeModal('syncModal');
+            renderAll();
+            showToast('⚪ تم فصل الحساب — أنت الآن بالوضع المحلي');
+        }
+        window.addEventListener('pagehide', () => {
+            try { syncActiveSlotStore(); localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        });
+        (function initSavedTheme() {
+            let saved = 'dark';
+            try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'dark'; } catch (e) {}
+            applyAppTheme(saved);
+        })();
+
+        // =================================================================
+        // 18. محرك التحديث التلقائي لملف index.html داخل الأندرويد (OTA Live Update)
+        // يحدّث الواجهة والكود فقط بدون إعادة تثبيت APK ومع بقاء الأغاني أوفلاين
+        // =================================================================
+        const DEFAULT_OTA_HTML_URL = 'https://karemyseer.github.io/shilla-app/index.html';
+        function getOtaHtmlUrl() {
+            try { return (localStorage.getItem('SHILLA_OTA_URL') || DEFAULT_OTA_HTML_URL).trim(); } catch (e) { return DEFAULT_OTA_HTML_URL; }
+        }
+        function saveOtaUrlSetting() {
+            const inp = document.getElementById('devOtaUrlInput');
+            const url = (inp && inp.value || '').trim();
+            if (!url || !/^https?:\/\//i.test(url)) {
+                showToast('⚠️ أدخل رابط https صحيح لملف index.html');
+                return;
+            }
+            try { localStorage.setItem('SHILLA_OTA_URL', url); } catch (e) {}
+            showToast('✅ تم حفظ رابط التحديث التلقائي (OTA)');
+        }
+        function resetOtaCachedHtml() {
+            if (!confirm('هل تريد مسح التحديث المخزّن والعودة لنسخة index.html المدمجة داخل الـ APK؟')) return;
+            try {
+                localStorage.removeItem('SHILLA_OTA_HTML');
+                localStorage.removeItem('SHILLA_OTA_HASH');
+                localStorage.removeItem('SHILLA_OTA_CRASH');
+            } catch (e) {}
+            showToast('↩️ تم مسح الكاش — جاري إعادة التحميل...');
+            setTimeout(() => location.reload(), 600);
+        }
+        function quickStrHash(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return (h >>> 0).toString(16) + '_' + str.length;
+        }
+        async function checkOtaHtmlUpdate(manual) {
+            const isLocalApp = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || !!window.Capacitor);
+            if (!isLocalApp && !manual) return;
+            if (!navigator.onLine) {
+                if (manual) showToast('⚠️ لا يوجد اتصال بالإنترنت لفحص التحديث');
+                return;
+            }
+            const otaUrl = getOtaHtmlUrl();
+            try {
+                if (manual) showToast('⏳ جاري فحص وجود تحديث جديد...');
+                const sep = otaUrl.includes('?') ? '&' : '?';
+                const res = await fetch(otaUrl + sep + 'ota_t=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const remoteHtml = await res.text();
+                if (!remoteHtml || remoteHtml.length < 50000 || !remoteHtml.includes('SHILLA_PLUS_VALID_V16') || !remoteHtml.includes('</html>')) {
+                    if (manual) showToast('⚠️ الملف المرفوع على الرابط غير مكتمل أو غير متوافق');
+                    return;
+                }
+                const remoteHash = quickStrHash(remoteHtml);
+                const savedHash = localStorage.getItem('SHILLA_OTA_HASH') || '';
+                const currentDocLen = ('<!DOCTYPE html>\n' + document.documentElement.outerHTML).length;
+                if (remoteHash === savedHash) {
+                    if (manual) showToast('✨ التطبيق محدّث بالفعل على آخر إصدار!');
+                    return;
+                }
+                if (!savedHash && Math.abs(remoteHtml.length - currentDocLen) < 60 && !manual) {
+                    localStorage.setItem('SHILLA_OTA_HASH', remoteHash);
+                    return;
+                }
+                localStorage.setItem('SHILLA_OTA_HTML', remoteHtml);
+                localStorage.setItem('SHILLA_OTA_HASH', remoteHash);
+                localStorage.removeItem('SHILLA_OTA_CRASH');
+
+                if (currentActiveTab === 'home' || manual) {
+                    showToast('🚀 تم تنزيل تحديث جديد — جاري التحديث الآن...', 2500);
+                    setTimeout(() => location.reload(), 1200);
+                } else {
+                    showToast('✨ تم تنزيل تحديث جديد وسيُطبق تلقائياً عند إعادة فتح التطبيق', 4500);
+                }
+            } catch (e) {
+                if (manual) showToast('⚠️ تعذّر الوصول لرابط التحديث — تأكد من تفعيل GitHub Pages');
+            }
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            try { localStorage.removeItem('SHILLA_OTA_CRASH'); } catch (e) {}
+            setTimeout(() => checkOtaHtmlUpdate(false), 1800);
+        });
+
 </script>
 </body>
 </html>

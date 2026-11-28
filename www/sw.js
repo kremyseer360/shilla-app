@@ -1,4 +1,4 @@
-const CACHE = 'shilla-v15-1';
+const CACHE = 'shilla-v16-2';
 const SHELL = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './assets/music/manifest.json'];
 
 self.addEventListener('install', e => {
