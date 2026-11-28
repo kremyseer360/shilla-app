@@ -35,7 +35,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>شِلّة بلس | SHILLA PLUS</title>
 
-    <meta id="metaThemeColor" name="theme-color" content="#09090b">
+    <meta id="metaThemeColor" name="theme-color" content="#0b221e">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -1579,6 +1579,534 @@ body.light-mode .music-fab.is-playing {
     color: #18181b;
 }
 
+/* ===== v16.3: ترتيب وتنحيف جميع البارات (الهيدر، التبويبات، الدوك، الموسيقى، الفوتر) ===== */
+header.card.app-header {
+    padding: 8px 11px !important;
+    border-radius: 18px !important;
+    margin-bottom: 9px !important;
+}
+.hdr-title {
+    font-size: 15.5px !important;
+    font-weight: 950 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+}
+.hdr-status-pill {
+    font-size: 9.5px !important;
+    padding: 2px 7px !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.hdr-account-link {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+.hdr-account-link:hover { color: var(--emerald-bright); }
+.hdr-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+.hdr-btn {
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 9px !important;
+    border-radius: 11px !important;
+    font-size: 11.5px !important;
+    font-weight: 850 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+.hdr-ico-btn {
+    width: 34px !important;
+    padding: 0 !important;
+    background: rgba(36, 38, 48, 0.85);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+}
+.hdr-table-btn {
+    background: rgba(36, 38, 48, 0.85);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+}
+.hdr-table-btn.is-t2 {
+    background: rgba(16, 185, 129, 0.16);
+    color: var(--emerald-bright);
+    border-color: rgba(16, 185, 129, 0.42);
+}
+.hdr-names-btn {
+    background: linear-gradient(135deg, #fde68a 0%, #ebc058 55%, #c8962e 100%);
+    color: #09090b !important;
+    box-shadow: 0 3px 12px var(--gold-glow);
+}
+body.light-mode .hdr-ico-btn,
+body.light-mode .hdr-table-btn {
+    background: #ece8df;
+    color: #18181b;
+    border-color: rgba(24, 24, 27, 0.10);
+}
+#topPlayersBar button {
+    min-height: 34px !important;
+    font-size: 11.5px !important;
+    padding: 4px 6px !important;
+    border-radius: 10px !important;
+}
+
+/* شريط التنقل السفلي المدمج */
+.primary-nav {
+    padding: 4px 5px !important;
+    border-radius: 18px !important;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.primary-nav button {
+    min-height: 44px !important;
+    padding: 4px 2px !important;
+    font-size: 10.5px !important;
+    border-radius: 13px !important;
+    gap: 3px !important;
+}
+.primary-nav button .ico-svg { width: 18px; height: 18px; }
+
+/* شريط تبديل الألعاب المدمج */
+.tabs-bar {
+    padding: 5px !important;
+    border-radius: 15px !important;
+    margin-bottom: 9px !important;
+    gap: 5px !important;
+}
+.tab-btn {
+    min-height: 42px !important;
+    padding: 4px 3px !important;
+    border-radius: 11px !important;
+    font-size: 11px !important;
+    gap: 2px !important;
+}
+.tab-btn .ico-svg { width: 16px; height: 16px; }
+
+/* شريط الموسيقى المدمج فوق شريط التنقل */
+.media-remote-dock {
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 18px !important;
+    padding: 8px 11px !important;
+}
+.media-remote-dock.minimized {
+    padding: 6px 10px !important;
+    border-radius: 17px !important;
+}
+.music-art-orb { width: 34px !important; height: 34px !important; border-radius: 10px !important; }
+.media-ctrl-play { width: 34px !important; height: 34px !important; min-height: 34px !important; }
+.app-chip { min-height: 30px !important; padding: 4px 8px !important; font-size: 11px !important; border-radius: 9px !important; }
+body { padding-bottom: calc(126px + env(safe-area-inset-bottom, 0px)) !important; }
+body.in-game { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+body.in-game.music-pop .media-remote-dock { bottom: calc(62px + env(safe-area-inset-bottom, 0px)) !important; }
+.music-fab { bottom: calc(62px + env(safe-area-inset-bottom, 0px)) !important; width: 44px !important; height: 44px !important; min-height: 44px !important; border-radius: 14px !important; }
+
+/* الفوتر الأنيق والبسيط (بدل الكبسولة الضخمة) */
+.app-footer {
+    margin: 12px auto 18px auto;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: rgba(24, 25, 31, 0.55);
+    border: 1px solid var(--border-subtle);
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.app-footer .af-top {
+    font-size: 11px;
+    color: var(--text-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.app-footer .af-bottom {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.app-footer .af-dot { opacity: 0.4; }
+body.light-mode .app-footer {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(24, 24, 27, 0.08);
+}
+
+@media (max-width: 400px) {
+    .hdr-names-btn span { display: none; }
+    .hdr-names-btn { width: 34px !important; padding: 0 !important; }
+    .hdr-title { font-size: 14.5px !important; }
+}
+
+/* =================================================================
+   v17.0: ROYAL EMERALD LOUNGE — واجهة حيوية، فخمة، وخلفية متحركة
+   ================================================================= */
+:root {
+    --bg-deep: #0b221e;
+    --bg-surface: #102e28;
+    --bg-card: rgba(18, 49, 43, 0.80);
+    --bg-panel: rgba(24, 62, 54, 0.68);
+    --bg-elevated: #1b463d;
+    --emerald: #10b981;
+    --emerald-bright: #34d399;
+    --emerald-glow: rgba(16, 185, 129, 0.34);
+    --gold: #eab308;
+    --gold-bright: #fcd34d;
+    --gold-soft: #fef08a;
+    --gold-glow: rgba(252, 211, 77, 0.34);
+    --crimson: #f43f5e;
+    --crimson-soft: #fda4af;
+    --cyan: #2dd4bf;
+    --text-main: #ffffff;
+    --text-secondary: #d1fae5;
+    --text-muted: #99d5c9;
+    --border-subtle: rgba(110, 231, 183, 0.18);
+    --border-gold: rgba(252, 211, 77, 0.36);
+}
+
+body.light-mode, html.light-mode {
+    --bg-deep: #f2f7f5;
+    --bg-surface: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.94);
+    --bg-panel: #eaf3ef;
+    --bg-elevated: #dceae4;
+    --emerald: #059669;
+    --emerald-bright: #047857;
+    --emerald-glow: rgba(5, 150, 105, 0.20);
+    --gold: #d97706;
+    --gold-bright: #b45309;
+    --crimson: #e11d48;
+    --cyan: #0d9488;
+    --text-main: #0f2922;
+    --text-secondary: #2b4c43;
+    --text-muted: #5a7d73;
+    --border-subtle: rgba(15, 41, 34, 0.09);
+    --border-gold: rgba(5, 150, 105, 0.28);
+}
+
+/* خلفية طاولة الشدّة الزمردية المتحركة (حيوية ومضيئة بدون تعتيم) */
+.bg-suits {
+    background:
+        radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.30) 0%, transparent 48%),
+        radial-gradient(circle at 86% 18%, rgba(251, 191, 36, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(45, 212, 191, 0.22) 0%, transparent 52%),
+        linear-gradient(160deg, #0b221e 0%, #11342d 48%, #0a1f1c 100%) !important;
+}
+.aurora-orb { opacity: 0.62 !important; filter: blur(58px) !important; }
+.aurora-orb.orb-1 { background: radial-gradient(circle, rgba(252, 211, 77, 0.38), transparent 70%) !important; }
+.aurora-orb.orb-2 { background: radial-gradient(circle, rgba(45, 212, 191, 0.36), transparent 70%) !important; }
+.aurora-orb.orb-3 { background: radial-gradient(circle, rgba(16, 185, 129, 0.34), transparent 70%) !important; }
+.suit-float {
+    opacity: 0;
+    animation-name: floatRoyalSuitV17 !important;
+}
+@keyframes floatRoyalSuitV17 {
+    0% { transform: translate3d(0, 106vh, 0) rotate(0deg) scale(0.82); opacity: 0; }
+    12% { opacity: 0.52; }
+    86% { opacity: 0.40; }
+    100% { transform: translate3d(28px, -12vh, 0) rotate(360deg) scale(1.1); opacity: 0; }
+}
+body.light-mode .bg-suits {
+    background:
+        radial-gradient(circle at 14% 12%, rgba(16, 185, 129, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 86% 18%, rgba(245, 158, 11, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(45, 212, 191, 0.14) 0%, transparent 50%),
+        linear-gradient(160deg, #f2f7f5 0%, #e7f3ee 52%, #f5f9f7 100%) !important;
+}
+body.light-mode .suit-float { filter: drop-shadow(0 2px 6px rgba(15, 41, 34, 0.12)); }
+
+/* البطاقات والألواح الزجاجية المشرقة */
+.card {
+    background: linear-gradient(155deg, rgba(20, 54, 47, 0.82) 0%, rgba(12, 35, 31, 0.90) 100%) !important;
+    border: 1px solid rgba(110, 231, 183, 0.22) !important;
+    box-shadow: 0 12px 32px rgba(4, 18, 15, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+.panel {
+    background: rgba(25, 66, 57, 0.62) !important;
+    border: 1px solid rgba(110, 231, 183, 0.18) !important;
+}
+
+/* الهيدر المدمج الأنيق */
+header.card.app-header {
+    background: linear-gradient(145deg, rgba(22, 58, 50, 0.90) 0%, rgba(13, 38, 33, 0.94) 100%) !important;
+    border: 1px solid rgba(252, 211, 77, 0.34) !important;
+}
+header h1.hdr-title {
+    background: linear-gradient(90deg, #ffffff 0%, #fef08a 58%, #f59e0b 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+.hdr-ico-btn, .hdr-table-btn {
+    background: rgba(30, 74, 64, 0.82) !important;
+    border-color: rgba(110, 231, 183, 0.24) !important;
+    color: #ecfdf5 !important;
+}
+.hdr-names-btn {
+    background: linear-gradient(135deg, #fef08a 0%, #f5c451 55%, #d99b26 100%) !important;
+    color: #091c18 !important;
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.34) !important;
+}
+
+/* الهيرو الرئيسي الفخم */
+.home-welcome {
+    background:
+        radial-gradient(circle at 8% 12%, rgba(252, 211, 77, 0.28) 0%, transparent 52%),
+        radial-gradient(circle at 92% 88%, rgba(45, 212, 191, 0.30) 0%, transparent 54%),
+        linear-gradient(135deg, #17473e 0%, #10352e 55%, #0c2924 100%) !important;
+    border: 1.5px solid rgba(252, 211, 77, 0.44) !important;
+    box-shadow: 0 14px 36px rgba(4, 20, 17, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+.home-kicker {
+    background: rgba(252, 211, 77, 0.18) !important;
+    border-color: rgba(252, 211, 77, 0.45) !important;
+    color: #fef08a !important;
+}
+.home-primary {
+    background: linear-gradient(135deg, #fef08a 0%, #f5c451 52%, #d99b26 100%) !important;
+    color: #091c18 !important;
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+.home-secondary {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(167, 243, 208, 0.32) !important;
+    color: #ffffff !important;
+}
+
+/* بطاقات الألعاب الأربع بتفاصيل جذابة وحيوية */
+.home-game-card {
+    background:
+        radial-gradient(circle at 12% 14%, var(--game-tint) 0%, transparent 64%),
+        linear-gradient(155deg, rgba(23, 62, 54, 0.90) 0%, rgba(13, 38, 33, 0.96) 100%) !important;
+    box-shadow: 0 10px 26px rgba(4, 18, 15, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.11) !important;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+.home-game-card:active { transform: scale(0.97) !important; }
+.game-trix { --game-color: #fcd34d; --game-tint: rgba(251, 191, 36, 0.28); --game-border: rgba(252, 211, 77, 0.48); }
+.game-complex { --game-color: #5eead4; --game-tint: rgba(45, 212, 191, 0.28); --game-border: rgba(94, 234, 212, 0.48); }
+.game-syrian { --game-color: #6ee7b7; --game-tint: rgba(16, 185, 129, 0.30); --game-border: rgba(110, 231, 183, 0.50); }
+.game-tarneeb { --game-color: #fda4af; --game-tint: rgba(244, 63, 94, 0.26); --game-border: rgba(251, 113, 133, 0.48); }
+
+.home-tools-grid button {
+    background: linear-gradient(150deg, rgba(23, 62, 54, 0.88), rgba(14, 39, 34, 0.94)) !important;
+    border: 1px solid rgba(110, 231, 183, 0.22) !important;
+}
+.tool-ico-badge {
+    background: linear-gradient(135deg, rgba(252, 211, 77, 0.20), rgba(16, 185, 129, 0.20)) !important;
+    color: #fcd34d !important;
+    border-color: rgba(252, 211, 77, 0.38) !important;
+}
+.home-footer-note {
+    background: rgba(20, 56, 48, 0.78) !important;
+    border-color: rgba(252, 211, 77, 0.28) !important;
+    color: #d1fae5 !important;
+}
+
+/* الأزرار ولوحة النتائج */
+.btn-dark {
+    background: rgba(28, 72, 62, 0.78) !important;
+    border: 1px solid rgba(110, 231, 183, 0.22) !important;
+    color: #ffffff !important;
+}
+.btn-dark.active {
+    background: linear-gradient(135deg, #fef08a 0%, #f5c451 55%, #d99b26 100%) !important;
+    color: #091c18 !important;
+    border-color: #fef08a !important;
+    box-shadow: 0 5px 16px rgba(251, 191, 36, 0.34) !important;
+}
+.btn-gold {
+    background: linear-gradient(135deg, #fef08a 0%, #f5c451 52%, #d99b26 100%) !important;
+    color: #091c18 !important;
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.34) !important;
+}
+.score-box {
+    background: linear-gradient(180deg, rgba(25, 68, 59, 0.90) 0%, rgba(14, 41, 36, 0.96) 100%) !important;
+    border: 1.5px solid rgba(110, 231, 183, 0.22) !important;
+}
+.score-box.king-active {
+    border: 2px solid #fcd34d !important;
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.24) 0%, rgba(18, 50, 44, 0.96) 100%) !important;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.28) !important;
+}
+.podium-strip, .game-top-bar {
+    background: rgba(16, 46, 40, 0.88) !important;
+    border-color: rgba(252, 211, 77, 0.30) !important;
+}
+.contract-btn {
+    background: rgba(24, 65, 56, 0.88) !important;
+    border-color: rgba(110, 231, 183, 0.22) !important;
+}
+.contract-btn.selected {
+    background: linear-gradient(145deg, rgba(251, 191, 36, 0.34), rgba(16, 185, 129, 0.28)) !important;
+    border: 2px solid #fcd34d !important;
+    box-shadow: 0 5px 16px rgba(251, 191, 36, 0.28) !important;
+}
+.kingdom-pill {
+    background: rgba(24, 65, 56, 0.72) !important;
+    border-color: rgba(110, 231, 183, 0.18) !important;
+}
+.kingdom-pill.active {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(16, 185, 129, 0.22)) !important;
+    border-color: #fcd34d !important;
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.24) !important;
+}
+.kingdom-pill.active .kp-name { color: #fef08a !important; }
+.counter-ctrl { background: rgba(10, 31, 27, 0.88) !important; border-color: rgba(110, 231, 183, 0.24) !important; }
+.counter-btn { background: #1f5449 !important; }
+.input-box { background: rgba(10, 31, 27, 0.88) !important; border-color: rgba(110, 231, 183, 0.28) !important; }
+.modal-card { background: #102e28 !important; border-color: #fcd34d !important; }
+.challenge-card, .tarab-item, .squad-saved-pill { background: rgba(22, 60, 52, 0.86) !important; }
+.archive-player-row { background: rgba(13, 38, 33, 0.90) !important; }
+.qr-pass-card { background: radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.24) 0%, rgba(14, 41, 36, 0.96) 70%) !important; border-color: rgba(252, 211, 77, 0.42) !important; }
+#topPlayersBar button { background: rgba(24, 64, 55, 0.86) !important; border-color: rgba(110, 231, 183, 0.22) !important; }
+
+/* شريط التنقل السفلي وتبويبات الألعاب وبار الموسيقى */
+.primary-nav {
+    background: rgba(13, 38, 33, 0.90) !important;
+    border: 1px solid rgba(252, 211, 77, 0.34) !important;
+    box-shadow: 0 12px 34px rgba(4, 18, 15, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+.primary-nav button.active {
+    background: linear-gradient(135deg, #fef08a 0%, #f5c451 55%, #d99b26 100%) !important;
+    color: #091c18 !important;
+    box-shadow: 0 4px 16px rgba(251, 191, 36, 0.40) !important;
+}
+.tabs-bar {
+    background: rgba(14, 41, 36, 0.90) !important;
+    border-color: rgba(252, 211, 77, 0.32) !important;
+}
+.tab-btn { background: rgba(24, 64, 55, 0.78) !important; }
+.tab-btn.active {
+    background: linear-gradient(135deg, #fef08a 0%, #f5c451 55%, #d99b26 100%) !important;
+    color: #091c18 !important;
+    border-color: #fef08a !important;
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.34) !important;
+}
+.media-remote-dock {
+    background: rgba(14, 42, 36, 0.92) !important;
+    border-color: rgba(252, 211, 77, 0.36) !important;
+}
+.music-art-orb {
+    background: linear-gradient(135deg, rgba(252, 211, 77, 0.26), rgba(16, 185, 129, 0.24)) !important;
+    border-color: rgba(252, 211, 77, 0.52) !important;
+    color: #fef08a !important;
+}
+.media-ctrl-play {
+    background: linear-gradient(135deg, #fef08a 0%, #f5c451 55%, #d99b26 100%) !important;
+    color: #091c18 !important;
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.38) !important;
+}
+.media-ctrl-circle {
+    background: rgba(26, 68, 59, 0.88) !important;
+    border-color: rgba(110, 231, 183, 0.22) !important;
+}
+.music-fab {
+    background: linear-gradient(145deg, rgba(22, 60, 52, 0.94), rgba(13, 38, 33, 0.96)) !important;
+    color: #fcd34d !important;
+    border-color: rgba(252, 211, 77, 0.48) !important;
+}
+.music-fab.is-playing {
+    background: linear-gradient(135deg, #fef08a 0%, #f5c451 55%, #d99b26 100%) !important;
+    color: #091c18 !important;
+}
+.app-footer {
+    background: rgba(17, 47, 41, 0.68) !important;
+    border-color: rgba(110, 231, 183, 0.20) !important;
+}
+
+/* الوضع النهاري (Luminous Emerald Pearl) */
+body.light-mode .card {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border: 1px solid rgba(5, 150, 105, 0.12) !important;
+    box-shadow: 0 8px 26px rgba(15, 41, 34, 0.06) !important;
+}
+body.light-mode header.card.app-header {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(5, 150, 105, 0.22) !important;
+}
+body.light-mode header h1.hdr-title {
+    background: linear-gradient(90deg, #064e3b 0%, #059669 58%, #b45309 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+body.light-mode .panel { background: #eaf3ef !important; border-color: rgba(15, 41, 34, 0.08) !important; }
+body.light-mode .home-welcome {
+    background:
+        radial-gradient(circle at 8% 10%, rgba(16, 185, 129, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 92% 90%, rgba(245, 158, 11, 0.16) 0%, transparent 55%),
+        linear-gradient(135deg, #ffffff 0%, #edf7f2 100%) !important;
+    border-color: rgba(5, 150, 105, 0.28) !important;
+}
+body.light-mode .home-kicker { background: rgba(5, 150, 105, 0.12) !important; color: #047857 !important; border-color: rgba(5, 150, 105, 0.28) !important; }
+body.light-mode .home-primary {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28) !important;
+}
+body.light-mode .home-secondary { background: rgba(15, 41, 34, 0.06) !important; color: #0f2922 !important; border-color: rgba(15, 41, 34, 0.16) !important; }
+body.light-mode .home-game-card {
+    background:
+        radial-gradient(circle at 12% 14%, var(--game-tint) 0%, transparent 62%),
+        linear-gradient(155deg, #ffffff 0%, #f6faf8 100%) !important;
+    color: #0f2922 !important;
+    box-shadow: 0 8px 22px rgba(15, 41, 34, 0.06) !important;
+}
+body.light-mode .game-trix { --game-color: #b45309; --game-tint: rgba(245, 158, 11, 0.18); --game-border: rgba(217, 119, 6, 0.36); }
+body.light-mode .game-complex { --game-color: #0d9488; --game-tint: rgba(20, 184, 166, 0.16); --game-border: rgba(13, 148, 136, 0.34); }
+body.light-mode .game-syrian { --game-color: #047857; --game-tint: rgba(16, 185, 129, 0.16); --game-border: rgba(5, 150, 105, 0.34); }
+body.light-mode .game-tarneeb { --game-color: #be123c; --game-tint: rgba(244, 63, 94, 0.14); --game-border: rgba(225, 29, 72, 0.32); }
+body.light-mode .home-tools-grid button { background: #ffffff !important; border-color: rgba(15, 41, 34, 0.08) !important; color: #0f2922 !important; }
+body.light-mode .tool-ico-badge { background: rgba(5, 150, 105, 0.10) !important; color: #059669 !important; border-color: rgba(5, 150, 105, 0.24) !important; }
+body.light-mode .btn-dark,
+body.light-mode .hdr-ico-btn,
+body.light-mode .hdr-table-btn,
+body.light-mode #topPlayersBar button { background: #e8f1ed !important; color: #0f2922 !important; border-color: rgba(15, 41, 34, 0.10) !important; }
+body.light-mode .btn-dark.active,
+body.light-mode .primary-nav button.active,
+body.light-mode .tab-btn.active { background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important; color: #ffffff !important; border-color: #059669 !important; }
+body.light-mode .primary-nav,
+body.light-mode .tabs-bar,
+body.light-mode .media-remote-dock { background: rgba(255, 255, 255, 0.94) !important; border-color: rgba(5, 150, 105, 0.24) !important; }
+body.light-mode .tab-btn { background: #eaf3ef !important; color: #2b4c43 !important; }
+body.light-mode .score-box,
+body.light-mode .modal-card,
+body.light-mode .challenge-card,
+body.light-mode .archive-player-row { background: #ffffff !important; color: #0f2922 !important; }
+body.light-mode .podium-strip,
+body.light-mode .game-top-bar,
+body.light-mode .contract-btn,
+body.light-mode .kingdom-pill,
+body.light-mode .tarab-item,
+body.light-mode .squad-saved-pill { background: #eaf3ef !important; color: #0f2922 !important; }
+body.light-mode .contract-btn.selected,
+body.light-mode .kingdom-pill.active { background: rgba(5, 150, 105, 0.14) !important; border-color: #059669 !important; color: #064e3b !important; }
+body.light-mode .kingdom-pill.active .kp-name { color: #047857 !important; }
+body.light-mode .counter-ctrl { background: #dfece7 !important; }
+body.light-mode .counter-btn { background: #c5ded4 !important; color: #0f2922 !important; }
+body.light-mode .input-box { background: #ffffff !important; color: #0f2922 !important; border-color: rgba(15, 41, 34, 0.16) !important; }
+body.light-mode .music-art-orb { background: rgba(5, 150, 105, 0.12) !important; color: #059669 !important; border-color: rgba(5, 150, 105, 0.30) !important; }
+body.light-mode .media-ctrl-circle { background: #e8f1ed !important; color: #0f2922 !important; }
+body.light-mode .qr-pass-card { background: linear-gradient(160deg, #ffffff 0%, #edf7f2 100%) !important; }
+body.light-mode .app-footer { background: rgba(255, 255, 255, 0.84) !important; border-color: rgba(15, 41, 34, 0.08) !important; }
+body.light-mode .home-footer-note { background: #ffffff !important; color: #2b4c43 !important; }
+
     </style>
 </head>
 <body>
@@ -1588,24 +2116,25 @@ body.light-mode .music-fab.is-playing {
         <div class="aurora-orb orb-2"></div>
         <div class="aurora-orb orb-3"></div>
         <div class="bg-grid-overlay"></div>
-        <span class="suit-float" style="left: 10%; animation-delay: 0s; color: #fb7185;">♥️</span>
-        <span class="suit-float" style="left: 32%; animation-delay: 5s; color: #fbbf24;">👑</span>
-        <span class="suit-float" style="left: 58%; animation-delay: 2.5s; color: #38bdf8;">♠️</span>
-        <span class="suit-float" style="left: 82%; animation-delay: 8s; color: #34d399;">♦️</span>
-        <span class="suit-float" style="left: 22%; animation-delay: 11s; color: #38bdf8;">♣️</span>
-        <span class="suit-float" style="left: 45%; animation-delay: 14s; color: #fb7185;">♥️</span>
-        <span class="suit-float" style="left: 70%; animation-delay: 17s; color: #fbbf24;">♠️</span>
-        <span class="suit-float" style="left: 92%; animation-delay: 6s; color: #34d399;">👑</span>
+        <span class="suit-float" style="left: 8%; animation-delay: 0s; animation-duration: 18s; color: #fb7185;">♥️</span>
+        <span class="suit-float" style="left: 22%; animation-delay: 4s; animation-duration: 22s; color: #fbbf24;">👑</span>
+        <span class="suit-float" style="left: 38%; animation-delay: 9s; animation-duration: 19s; color: #5eead4;">♠️</span>
+        <span class="suit-float" style="left: 55%; animation-delay: 2s; animation-duration: 21s; color: #34d399;">♦️</span>
+        <span class="suit-float" style="left: 72%; animation-delay: 7s; animation-duration: 17s; color: #fbbf24;">♣️</span>
+        <span class="suit-float" style="left: 86%; animation-delay: 12s; animation-duration: 20s; color: #fb7185;">♥️</span>
+        <span class="suit-float" style="left: 15%; animation-delay: 14s; animation-duration: 23s; color: #34d399;">♠️</span>
+        <span class="suit-float" style="left: 64%; animation-delay: 16s; animation-duration: 19s; color: #fde047;">♦️</span>
+        <span class="suit-float" style="left: 91%; animation-delay: 5s; animation-duration: 21s; color: #5eead4;">👑</span>
     </div>
 
     <div id="toastBox" class="hidden"></div>
 
-    <!-- 1. الهيدر العلوي والشعار الملكي -->
-    <header class="card" style="padding: 11px 13px;">
-        <div class="row">
-            <div class="row" style="gap: 10px;">
-                <div style="animation: pulseCrown 3.2s infinite ease-in-out;">
-                    <svg id="appLogoSvg" width="52" height="52" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- 1. الهيدر العلوي المدمج والأنيق -->
+    <header class="card app-header">
+        <div class="row" style="gap: 8px;">
+            <div class="row" style="gap: 8px; min-width: 0; flex: 1;">
+                <div onclick="openDevPortalModal()" style="cursor: pointer; flex-shrink: 0;">
+                    <svg id="appLogoSvg" width="38" height="38" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
                         <rect width="80" height="80" rx="22" fill="url(#obsBgV16)"/>
                         <rect x="2" y="2" width="76" height="76" rx="20" stroke="url(#goldRimV16)" stroke-width="2.2"/>
                         <circle cx="40" cy="38" r="24" fill="url(#centerGlowV16)" opacity="0.45"/>
@@ -1643,33 +2172,30 @@ body.light-mode .music-fab.is-playing {
                         </defs>
                     </svg>
                 </div>
-                <div>
-                    <div class="row-wrap" style="justify-content: flex-start; gap: 5px;">
-                        <h1 style="font-size: 16.5px; font-weight: 900; color: var(--gold-bright);">شِلّة بلس</h1>
-                        <span class="badge badge-cyan" style="font-size: 9px; padding: 2px 7px;">v16.2 Pro • OTA Live</span>
-                        <span id="liveHeaderIndicator" onclick="switchTab('live')" class="badge badge-emerald" style="cursor: pointer; font-size: 9.5px;">🟢 متصل</span>
+                <div style="min-width: 0; overflow: hidden;">
+                    <div class="row" style="justify-content: flex-start; gap: 6px;">
+                        <h1 class="hdr-title">شِلّة بلس</h1>
+                        <span id="liveHeaderIndicator" onclick="switchTab('live')" class="badge badge-emerald hdr-status-pill">متصل</span>
                     </div>
-                    <p style="font-size: 10.5px; color: var(--text-muted); font-weight: 800; margin-top: 2px;">
-                        <span id="headerAccountLabel" onclick="openSyncModal()" style="color: var(--emerald); cursor: pointer; text-decoration: underline;">🦁 حساب الشلة</span> • <span onclick="openDevPortalModal()" style="color: var(--gold-bright); cursor: pointer;">SHILLA PLUS</span>
-                    </p>
+                    <div id="headerAccountLabel" onclick="openSyncModal()" class="hdr-account-link">إنشاء / دخول حساب شلة</div>
                 </div>
             </div>
-            <div class="row" style="gap: 5px;">
-                <button id="themeToggleBtn" onclick="toggleAppTheme()" class="btn-dark" style="padding: 7px 9px; display:inline-flex; align-items:center; justify-content:center;" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل المظهر">
+            <div class="hdr-actions">
+                <button id="themeToggleBtn" onclick="toggleAppTheme()" class="hdr-btn hdr-ico-btn" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل المظهر">
                     <svg class="ico-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                 </button>
-                <button id="tableToggleBtn" onclick="toggleActiveTableSlot()" class="btn-dark active" style="padding: 7px 9px; font-size: 10.5px; display:inline-flex; align-items:center; gap:4px;" title="تبديل الطاولة عند فتح طاولتين بموبايلين">طاولة 1</button>
-                <button onclick="event.stopPropagation();openStdCalcModal()" class="btn-dark hdr-music" style="padding: 7px 9px; display:inline-flex; align-items:center; justify-content:center;" title="الحاسبة السريعة">
+                <button id="tableToggleBtn" onclick="toggleActiveTableSlot()" class="hdr-btn hdr-table-btn" title="تبديل الطاولة">طاولة 1</button>
+                <button onclick="event.stopPropagation();openStdCalcModal()" class="hdr-btn hdr-ico-btn hdr-music" title="الحاسبة السريعة">
                     <svg class="ico-svg sm" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="15" x2="8.01" y2="15"/><line x1="12" y1="15" x2="12.01" y2="15"/><line x1="16" y1="15" x2="16.01" y2="15"/></svg>
                 </button>
-                <button onclick="openNamesModal()" class="btn-gold" style="padding: 7px 10px; font-size: 11px; display:inline-flex; align-items:center; gap:4px;">
-                    <svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    الأسماء
+                <button onclick="openNamesModal()" class="hdr-btn hdr-names-btn" title="تعديل الأسماء">
+                    <svg class="ico-svg sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    <span>الأسماء</span>
                 </button>
             </div>
         </div>
 
-        <div id="topPlayersBar" class="grid-4" style="margin-top: 10px;"></div>
+        <div id="topPlayersBar" class="grid-4" style="margin-top: 8px;"></div>
     </header>
 
     <!-- 2. شريط اختيار الألعاب الأربع + شريط التنقل السفلي الدائم بأيقونات Vector SVG -->
@@ -2209,9 +2735,18 @@ body.light-mode .music-fab.is-playing {
         </div>
     </section>
 
-    <footer class="text-center" style="margin: 14px 0 32px 0; position: relative; z-index: 1;">
-        <div onclick="openDevPortalModal()" class="badge badge-gold" style="padding: 8px 18px; font-size: 12px; cursor: pointer;">
-            👑 شِلّة بلس • <span style="color: #22d3ee;">v16.2 Pro • OTA Live</span> • <strong>SHILLA PLUS</strong> • <span style="color:#fde047;">BY : karemyseer 2026</span><br><span style="display:block;margin-top:7px;font-size:11px;line-height:1.9;color:var(--text-muted);">للتواصل: <a href="tel:0991134433" style="color:var(--cyan);text-decoration:none;direction:ltr;display:inline-block;">0991134433</a><br><strong style="color:var(--gold-bright);letter-spacing:.5px;">TECH ZONE STORE</strong></span>
+    <footer class="app-footer" onclick="openDevPortalModal()">
+        <div class="af-top">
+            <strong style="color: var(--gold-bright);">شِلّة بلس</strong>
+            <span class="af-dot">•</span>
+            <span style="color: var(--cyan); font-weight: 800;">v17.0 Pro</span>
+            <span class="af-dot">•</span>
+            <span>BY: karemyseer 2026</span>
+        </div>
+        <div class="af-bottom">
+            <strong style="color: var(--gold-bright); letter-spacing: .4px;">TECH ZONE STORE</strong>
+            <span class="af-dot">•</span>
+            <a href="tel:0991134433" onclick="event.stopPropagation()" style="color: var(--text-secondary); text-decoration: none; direction: ltr;">0991134433</a>
         </div>
     </footer>
 
@@ -2899,7 +3434,7 @@ body.light-mode .music-fab.is-playing {
             loadSlotIntoActiveView(state.activeTableSlot);
             const btn = document.getElementById('tableToggleBtn');
             if (btn) {
-                btn.textContent = state.activeTableSlot === 'table2' ? '🃏 طاولة 2' : '🃏 طاولة 1';
+                btn.textContent = state.activeTableSlot === 'table2' ? 'طاولة 2' : 'طاولة 1'; btn.classList.toggle('is-t2', state.activeTableSlot === 'table2');
             }
             saveState('players', true);
             renderAll();
@@ -3039,7 +3574,7 @@ body.light-mode .music-fab.is-playing {
                 `;
             }).join('');
             const tBtn = document.getElementById('tableToggleBtn');
-            if (tBtn) tBtn.textContent = state.activeTableSlot === 'table2' ? '🃏 طاولة 2' : '🃏 طاولة 1';
+            if (tBtn) { tBtn.textContent = state.activeTableSlot === 'table2' ? 'طاولة 2' : 'طاولة 1'; tBtn.classList.toggle('is-t2', state.activeTableSlot === 'table2'); }
         }
 
         function openNamesModal() {
@@ -6553,18 +7088,18 @@ body.light-mode .music-fab.is-playing {
             const code = hasAcc ? state.squadAccount.squadCode : 'بدون حساب';
             if (ind) {
                 if (!hasAcc) {
-                    ind.textContent = '⚪ أوفلاين';
-                    ind.className = 'badge badge-gold';
+                    ind.textContent = 'أوفلاين';
+                    ind.className = 'badge badge-gold hdr-status-pill';
                 } else {
-                    ind.textContent = wsConnected ? `🟢 ${code}` : (navigator.onLine ? `🟡 ${code}` : '⚪ أوفلاين');
-                    ind.className = 'badge ' + (wsConnected ? 'badge-emerald' : 'badge-gold');
+                    ind.textContent = wsConnected ? `${code}` : (navigator.onLine ? `${code}` : 'أوفلاين');
+                    ind.className = 'badge hdr-status-pill ' + (wsConnected ? 'badge-emerald' : 'badge-gold');
                 }
             }
             const hl = document.getElementById('headerAccountLabel');
             if (hl) {
                 hl.textContent = hasAcc
-                    ? `${state.squadAccount.avatar || '🦁'} ${code} (${state.squadAccount.deviceName})`
-                    : '👤 إنشاء / دخول حساب شلة';
+                    ? `${code} • ${state.squadAccount.deviceName}`
+                    : 'إنشاء / دخول حساب شلة';
             }
             const lm = document.getElementById('liveMyAccountName');
             if (lm) {
@@ -7646,7 +8181,7 @@ document.addEventListener('click', ev => {
             document.documentElement.classList.toggle('light-mode', isLight);
             document.body.classList.toggle('light-mode', isLight);
             const meta = document.getElementById('metaThemeColor');
-            if (meta) meta.setAttribute('content', isLight ? '#f4f1ea' : '#09090b');
+            if (meta) meta.setAttribute('content', isLight ? '#f3f7f5' : '#0b221e');
             const btn = document.getElementById('themeToggleBtn');
             if (btn) {
                 btn.innerHTML = isLight
